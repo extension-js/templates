@@ -510,6 +510,21 @@ const OVERRIDES = {
       'library; the components live inside the project under ' +
       '`src/components/ui/`.'
   },
+  'sidebar-typescript-qrcode': {
+    title: 'QR Code Sidebar Example',
+    whatYoullSee:
+      'A side panel listing each QR code on the page, with a small preview and the text the code contains.',
+    howItWorks:
+      'The manifest registers a side panel (`chromium:side_panel` / `firefox:sidebar_action`) ' +
+      'that loads a TypeScript page bundled from `src/sidebar/`. A content script on the page ' +
+      'collects its images and hands them to the sidebar when the panel asks. The sidebar ' +
+      'decodes each image and lists the text next to a preview.',
+    extra:
+      'Decodes with [zxing-wasm](https://www.npmjs.com/package/zxing-wasm) ' +
+      '(ZXing C++ compiled to WebAssembly). The reader wasm is bundled into ' +
+      'the extension, so a scan does not download a codec. Choose Rescan ' +
+      'after the page changes.'
+  },
   'ai-claude': {
     title: 'AI Sidebar (Claude / Anthropic) Example',
     extra:

@@ -235,6 +235,29 @@ npx extension@latest create my-extension --template javascript
 </details>
 
 <details>
+  <summary><img src="./examples/sidebar-typescript-qrcode/src/images/icon-128.png" alt="sidebar-typescript-qrcode example icon" width="22" /> QR Code Sidebar Example</summary>
+
+> Reads the QR codes on the page you are looking at and lists what each one says.
+
+  <table>
+    <tr>
+      <td>Repository</td>
+      <td align="right"><a href="https://github.com/extension-js/templates/blob/main/examples/sidebar-typescript-qrcode/README.md">examples/sidebar-typescript-qrcode</a></td>
+      <td rowspan="5"><img src="./examples/sidebar-typescript-qrcode/screenshot.png" alt="sidebar-typescript-qrcode screenshot" width="360" /></td>
+    </tr>
+    <tr><td>Version</td><td align="right">1.0.0</td></tr>
+    <tr><td>Context</td><td align="right">Content Script, Sidebar, Background</td></tr>
+    <tr><td>JavaScript framework</td><td align="right">TypeScript</td></tr>
+    <tr><td>CSS</td><td align="right">CSS</td></tr>
+    <tr>
+      <td>Background included</td>
+      <td align="right">Yes</td>
+      <td align="center"><a href="https://github.com/extension-js/templates/tree/main/examples/sidebar-typescript-qrcode">Start with this template &#8599;</a></td>
+    </tr>
+  </table>
+</details>
+
+<details>
   <summary><img src="./examples/ai-chatgpt/src/images/icon.png" alt="ai-chatgpt example icon" width="22" /> AI ChatGPT Example</summary>
 
 > Adds a sidebar panel where you can chat with ChatGPT about the page you are viewing.

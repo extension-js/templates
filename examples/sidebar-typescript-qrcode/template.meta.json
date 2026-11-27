@@ -1,0 +1,31 @@
+{
+  "title": "QR Code Sidebar",
+  "tags": ["sidebar", "qrcode", "wasm", "typescript", "content-scripts"],
+  "difficulty": "beginner",
+  "timeToFirstSuccessMinutes": 2,
+  "firstSteps": [
+    "Run npm install, then npm run dev",
+    "Open the sidebar from the toolbar icon",
+    "Visit a page with a QR code and choose Rescan"
+  ],
+  "useCases": [
+    "Read a QR code on the page you already have open",
+    "See the decoded text next to a preview of the image",
+    "Scan again after the page changes"
+  ],
+  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+  "store": {
+    "summary": "Reads the QR codes on the page you are looking at and lists what each one says.",
+    "singlePurpose": "Shows the QR codes on the page the user is viewing, decoded in the sidebar.",
+    "justifications": {
+      "sidePanel": "Opens this sidebar when the user clicks the toolbar icon.",
+      "tabs": "Finds the tab the user is looking at so the sidebar can ask that page for its images. The tab URL is read only to tell a web page from the extension's own pages. Browsing history is not stored.",
+      "Host permission <all_urls>": "The sidebar fetches an image the page showed when the page will not hand over the pixels. The bytes stay in the sidebar.",
+      "Content script match <all_urls>": "The content script runs on the page the user is viewing to collect its images for the sidebar to decode."
+    },
+    "reviewerHints": "Open a normal web page that contains a QR code image, then open the sidebar from the toolbar icon. The decoded text appears next to a preview of the image, and Rescan reads the page again. Decoding uses zxing-wasm (ZXing C++ compiled to WebAssembly), and its reader wasm ships inside the extension, so nothing is downloaded when the sidebar opens.",
+    "versionHistory": [
+      "1.0.0 (unreleased): initial version from the sidebar-typescript-qrcode template. Not yet submitted to any store."
+    ]
+  }
+}

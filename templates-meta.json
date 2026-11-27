@@ -4164,6 +4164,74 @@
       "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/sidebar-shadcn"
     },
     {
+      "slug": "sidebar-typescript-qrcode",
+      "name": "sidebar-typescript-qrcode",
+      "title": "QR Code Sidebar",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "description": "Reads the QR codes on the page you are looking at and lists what each one says.",
+      "uiContext": ["content", "sidebar", "action", "background"],
+      "surfaces": ["content", "action", "sidebar", "background"],
+      "entrypoints": [
+        "sidebar/index.html",
+        "background.ts",
+        "content/scripts.ts"
+      ],
+      "uiFramework": "",
+      "css": "css",
+      "configFiles": ["tsconfig.json", "extension.config.js"],
+      "hasBackground": true,
+      "hasEnv": false,
+      "setup": {
+        "packageManager": "pnpm",
+        "scripts": {},
+        "env": {
+          "hasEnvExample": false,
+          "hasEnv": false
+        }
+      },
+      "permissions": ["sidePanel", "tabs"],
+      "host_permissions": ["<all_urls>"],
+      "optional_permissions": [],
+      "featured": false,
+      "tags": ["sidebar", "qrcode", "wasm", "typescript", "content-scripts"],
+      "difficulty": "beginner",
+      "timeToFirstSuccessMinutes": 2,
+      "firstSteps": [
+        "Run npm install, then npm run dev",
+        "Open the sidebar from the toolbar icon",
+        "Visit a page with a QR code and choose Rescan"
+      ],
+      "useCases": [
+        "Read a QR code on the page you already have open",
+        "See the decoded text next to a preview of the image",
+        "Scan again after the page changes"
+      ],
+      "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "files": [
+        "examples/sidebar-typescript-qrcode/extension.config.js",
+        "examples/sidebar-typescript-qrcode/src/background.ts",
+        "examples/sidebar-typescript-qrcode/src/chrome-call.ts",
+        "examples/sidebar-typescript-qrcode/src/content/scripts.ts",
+        "examples/sidebar-typescript-qrcode/src/images/icon-128.png",
+        "examples/sidebar-typescript-qrcode/src/images/icon-16.png",
+        "examples/sidebar-typescript-qrcode/src/images/icon-32.png",
+        "examples/sidebar-typescript-qrcode/src/images/icon-48.png",
+        "examples/sidebar-typescript-qrcode/src/images/icon-64.png",
+        "examples/sidebar-typescript-qrcode/src/images/icon.png",
+        "examples/sidebar-typescript-qrcode/src/manifest.json",
+        "examples/sidebar-typescript-qrcode/src/sidebar/decode.ts",
+        "examples/sidebar-typescript-qrcode/src/sidebar/index.html",
+        "examples/sidebar-typescript-qrcode/src/sidebar/scripts.ts",
+        "examples/sidebar-typescript-qrcode/src/sidebar/styles.css",
+        "examples/sidebar-typescript-qrcode/src/types.ts"
+      ],
+      "browsers": ["chrome", "edge", "firefox"],
+      "screenshot": "examples/sidebar-typescript-qrcode/screenshot.png",
+      "icon": "examples/sidebar-typescript-qrcode/src/images/icon.png",
+      "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/sidebar-typescript-qrcode"
+    },
+    {
       "slug": "special-folders-pages",
       "name": "special-folders-pages",
       "title": "Special Folders: pages/",
