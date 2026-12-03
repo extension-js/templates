@@ -596,8 +596,10 @@ const OVERRIDES = {
     extra:
       'A pnpm workspace + Nx setup, no Nx plugin required. The extension ' +
       'lives under `packages/extension` with plain `extension <command>` ' +
-      'scripts, and Nx infers them as targets: builds are cached with ' +
-      '`dist` as the declared output, `dev` runs as a continuous task.'
+      'scripts, and Nx infers them as targets: `build:<browser>` runs are ' +
+      'cached with `dist` as the declared output, `dev` runs as a ' +
+      'continuous task. The root `build` goes through `nx exec`, so ' +
+      '`pnpm build --browser=firefox` reaches the CLI as written.'
   },
   'sidebar-antd': {
     title: 'React Sidebar (Ant Design) Example',
