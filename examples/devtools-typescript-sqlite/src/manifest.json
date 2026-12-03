@@ -5,7 +5,10 @@
   "version": "1.0.0",
   "firefox:browser_specific_settings": {
     "gecko": {
-      "id": "devtools-typescript-sqlite@extension.js"
+      "id": "devtools-typescript-sqlite@extension.js",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "name": "SQLite Request DevTools Panel Example",

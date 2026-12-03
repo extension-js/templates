@@ -5,7 +5,10 @@
   "version": "1.0.0",
   "firefox:browser_specific_settings": {
     "gecko": {
-      "id": "content-typescript@extension.js"
+      "id": "content-typescript@extension.js",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "name": "TypeScript Content Example",

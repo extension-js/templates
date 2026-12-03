@@ -5,7 +5,10 @@
   "version": "1.0.0",
   "firefox:browser_specific_settings": {
     "gecko": {
-      "id": "newtab-vue-router@extension.js"
+      "id": "newtab-vue-router@extension.js",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "name": "Vue Router New Tab Example",

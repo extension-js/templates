@@ -5,7 +5,14 @@
   "version": "1.0.0",
   "firefox:browser_specific_settings": {
     "gecko": {
-      "id": "ai-gemini@extension.js"
+      "id": "ai-gemini@extension.js",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent",
+          "browsingActivity",
+          "personalCommunications"
+        ]
+      }
     }
   },
   "name": "Gemini (Google) Sidebar",
