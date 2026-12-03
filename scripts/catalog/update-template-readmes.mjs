@@ -629,6 +629,16 @@ const OVERRIDES = {
       'signal from `@preact/signals`, read with `chrome.tabs.query` and ' +
       'kept current by the tab events. Neither call needs a permission.'
   },
+  'action-react': {
+    whatYoullSee:
+      "A toolbar popup that opens when you click the extension's icon, " +
+      'with a button that counts your clicks.',
+    howItWorks:
+      'The manifest registers an `action` and points `default_popup` at a ' +
+      'React + TypeScript page bundled from `src/action/`. The button ' +
+      'counts with `useState`, so the count starts over each time the ' +
+      'popup opens.'
+  },
   'action-svelte': {
     whatYoullSee:
       "A toolbar popup that opens when you click the extension's icon, " +
