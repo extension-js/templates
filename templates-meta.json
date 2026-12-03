@@ -3903,7 +3903,7 @@
         "packageManager": "pnpm",
         "scripts": {
           "dev": "nx dev sidebar-monorepo-nx-packages-extension",
-          "build": "nx build sidebar-monorepo-nx-packages-extension"
+          "build": "nx exec --projects=sidebar-monorepo-nx-packages-extension -- extension build"
         },
         "env": {
           "hasEnvExample": false,
