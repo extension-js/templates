@@ -12,6 +12,7 @@ const EXEMPT = new Set([
 
 const AWAITING_FIRST_SHOOT = new Set([
   'action-preact',
+  'action-react',
   'action-svelte',
   'action-vue',
   'devtools-typescript-sqlite',

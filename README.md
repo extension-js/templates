@@ -513,6 +513,29 @@ npx extension@latest create my-extension --template javascript
 </details>
 
 <details>
+  <summary><img src="./examples/action-react/src/images/icon.png" alt="action-react example icon" width="22" /> Action React Example</summary>
+
+> Action popup example rendered with React. Opens a toolbar popup with a button that counts clicks.
+
+  <table>
+    <tr>
+      <td>Repository</td>
+      <td align="right"><a href="https://github.com/extension-js/templates/blob/main/examples/action-react/README.md">examples/action-react</a></td>
+      <td rowspan="5"><img src="./examples/action-react/screenshot.png" alt="action-react screenshot" width="360" /></td>
+    </tr>
+    <tr><td>Version</td><td align="right">1.0.0</td></tr>
+    <tr><td>Context</td><td align="right">Action, Background</td></tr>
+    <tr><td>JavaScript framework</td><td align="right">React</td></tr>
+    <tr><td>CSS</td><td align="right">CSS</td></tr>
+    <tr>
+      <td>Background included</td>
+      <td align="right">Yes</td>
+      <td align="center"><a href="https://github.com/extension-js/templates/tree/main/examples/action-react">Start with this template &#8599;</a></td>
+    </tr>
+  </table>
+</details>
+
+<details>
   <summary><img src="./examples/action-vue/src/images/icon.png" alt="action-vue example icon" width="22" /> Action Vue Example</summary>
 
 > Action popup example rendered with Vue. Opens a toolbar popup with a button that counts clicks.

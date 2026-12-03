@@ -71,6 +71,25 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  examples/action-react:
+    dependencies:
+      react:
+        specifier: 18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: 18.3.1
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: 18.3.27
+        version: 18.3.27
+      '@types/react-dom':
+        specifier: 18.3.7
+        version: 18.3.7(@types/react@18.3.27)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
   examples/action-svelte:
     dependencies:
       svelte:
