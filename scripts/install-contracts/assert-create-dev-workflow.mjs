@@ -11,6 +11,7 @@ import {
   run as runWithEnv,
   runDevUntilReady
 } from '../lib/install-harness.mjs'
+import {assertShardsCover, parseShardArg, takeShard} from '../lib/shard.mjs'
 
 const failureHints = [
   'Module parse failed',
@@ -161,8 +162,22 @@ async function runTemplate(templateSlug, extensionSpec) {
 
 async function main() {
   const extensionSpec = getExtensionSpec()
-  const templateSlugs = parseExamplesArg(listTemplateSlugs())
+  const allSlugs = parseExamplesArg(listTemplateSlugs())
+  const shard = parseShardArg()
+  const templateSlugs = takeShard(allSlugs, shard)
   let failures = 0
+
+  if (shard) {
+    const covered = assertShardsCover(allSlugs, shard.total)
+
+    console.log(
+      `Shard ${shard.index}/${shard.total}: ${templateSlugs.length} of ${covered} templates, each in exactly one shard`
+    )
+  }
+
+  if (templateSlugs.length === 0) {
+    throw new Error('No template to run. Check --examples and --shard.')
+  }
 
   console.log(
     `Create+dev workflow smoke check using ${getJourneyLabel(extensionSpec)}`

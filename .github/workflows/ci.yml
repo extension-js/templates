@@ -261,10 +261,17 @@ jobs:
   # ──────────────────────────────────────────────────────────────────────────
   # Create + first-dev workflow (Linux)
   # ──────────────────────────────────────────────────────────────────────────
-  create-dev-workflow-guards:
+  # One runner took 9 minutes for every template, so they are dealt across
+  # two. `create-dev-workflow-guards` below gives the one verdict.
+  create-dev-workflow-guards-shard:
     needs: setup
+    name: create-dev-workflow-guards (${{ matrix.shard }}/2)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     # `extension create --template=<slug>` downloads the corpus from a commit
     # the SHIPPED CLI pins, so by default this job tests whatever templates
     # existed when that CLI was released, not the ones in this checkout. A
@@ -303,18 +310,40 @@ jobs:
         run: node scripts/checks/pin-cli-under-test.mjs
 
       # Scaffolds every template, content-react included, with the pinned CLI.
-      - run: pnpm run test:create-dev-workflow:all-templates
+      - run: pnpm run test:create-dev-workflow:all-templates -- '--shard=${{ matrix.shard }}/2'
+
+  # One verdict for the shards, under the name callers already read.
+  create-dev-workflow-guards:
+    if: ${{ always() }}
+    needs: create-dev-workflow-guards-shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every shard passed
+        env:
+          SHARDS: ${{ needs.create-dev-workflow-guards-shard.result }}
+        run: |
+          echo "create and dev shards: $SHARDS"
+          test "$SHARDS" = "success"
 
   # ──────────────────────────────────────────────────────────────────────────
   # Create + first-dev workflow (Windows)
   # ──────────────────────────────────────────────────────────────────────────
-  create-dev-workflow-guards-windows:
+  # Seven templates took 12 minutes on one runner and set the length of a
+  # release run, so they are dealt across three.
+  # `create-dev-workflow-guards-windows` below gives the one verdict.
+  create-dev-workflow-guards-windows-shard:
     needs: setup
+    name: create-dev-workflow-guards-windows (${{ matrix.shard }}/3)
     # Same reason as the Linux job above.
     env:
       EXTENSION_CREATE_TEMPLATE_REF: ${{ inputs.cli-version && inputs.ref || github.event.pull_request.head.sha || github.sha }}
     runs-on: windows-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -368,9 +397,23 @@ jobs:
           EXT_BROWSERS_CACHE_DIR: ${{ runner.temp }}/extension-browsers
         run: pnpm exec extension install chromium --output json
 
-      # Windows is ~4x slower than Linux for create+dev workflows.
-      # Run a representative subset to stay within the 60-min timeout.
-      - run: pnpm run test:create-dev-workflow -- '--examples=content,content-react,content-vue,content-svelte,content-typescript,javascript,react'
+      # Windows is ~4x slower than Linux for create+dev workflows, so it
+      # runs a representative subset, and each runner takes its share of it.
+      - run: pnpm run test:create-dev-workflow -- '--examples=content,content-react,content-vue,content-svelte,content-typescript,javascript,react' '--shard=${{ matrix.shard }}/3'
+
+  # One verdict for the shards, under the name callers already read.
+  create-dev-workflow-guards-windows:
+    if: ${{ always() }}
+    needs: create-dev-workflow-guards-windows-shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every shard passed
+        env:
+          SHARDS: ${{ needs.create-dev-workflow-guards-windows-shard.result }}
+        run: |
+          echo "create and dev shards on Windows: $SHARDS"
+          test "$SHARDS" = "success"
 
   # ──────────────────────────────────────────────────────────────────────────
   # Dev reload regression — Chromium
