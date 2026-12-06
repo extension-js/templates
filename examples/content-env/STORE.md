@@ -68,7 +68,10 @@ language code and holding the same Name, Summary and Description lines. -->
   <!-- Every kind of data the extension collects, stores or sends, as its
   owner declares it. Chrome, Edge and Apple each ask it again on their
   dashboards. -->
-- Firefox data collection: none
+- Firefox data collection: TODO (declare
+  browser_specific_settings.gecko.data_collection_permissions before
+  submitting to addons.mozilla.org, see
+  https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/)
   <!-- Mirrors browser_specific_settings.gecko.data_collection_permissions
   in the manifest. AMO reads the manifest, so the two must agree. -->
 
