@@ -17,7 +17,7 @@
     "Run npm run dev to launch the extension",
     "Open any web page and click the extension icon to open the sidebar",
     "Enter your Gemini API key (from aistudio.google.com)",
-    "Ask Gemini about the active tab, and the content script feeds the page text into the conversation"
+    "Check Include this page and ask Gemini about it, and the content script feeds the page text into the conversation"
   ],
   "useCases": [
     "Chat with the active tab's content using Gemini",
@@ -28,11 +28,11 @@
   "video": "I2uhXovfurE",
   "store": {
     "summary": "Adds a sidebar panel for chatting with Gemini.",
-    "dataFacts": "src/lib/client.ts writes the API key the user enters to storage.local and calls Google through the @google/generative-ai package, passing that key, the chat messages and a system prompt. src/sidebar/SidebarApp.tsx builds the system prompt on every message from the title, URL and text of the page in the active tab, when it can read them.",
+    "dataFacts": "src/lib/client.ts writes the API key the user enters to storage.local and calls Google through the @google/generative-ai package, passing that key and the chat messages. src/sidebar/SidebarApp.tsx adds a system prompt with the title, URL and text of the page in the active tab only while the user has Include this page checked. The box starts unchecked, the page is read when the user checks it, and it clears when the tab goes to another URL or the user switches tabs.",
     "justifications": {
       "sidePanel": "Renders the extension's main interface in the browser side panel.",
       "storage": "Persists the user's settings and preferences locally on the device.",
-      "tabs": "Reads the active tab's URL and title so the interface can reference the page the user is viewing.",
+      "tabs": "Finds the tab to read when the user checks Include this page, and clears that choice when the tab's URL changes.",
       "Host permission <all_urls>": "The content script runs on the pages the user visits to render the extension's on-page interface. Narrow this to the specific sites your extension needs before submitting."
     },
     "reviewerHints": "A reviewer needs their own Google API key to exercise the chat. State that clearly here or provide a throwaway key.",

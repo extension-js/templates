@@ -37,7 +37,7 @@ export default function ChatInput({onSend, disabled}: ChatInputProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-end gap-2 border-t p-3">
+    <form onSubmit={handleSubmit} className="flex items-end gap-2 p-3">
       <textarea
         ref={textareaRef}
         value={input}

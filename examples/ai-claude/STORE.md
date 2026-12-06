@@ -68,13 +68,15 @@ language code and holding the same Name, Summary and Description lines. -->
   - Code facts, from the template's own source and not its npm packages:
     src/lib/client.ts writes the API key the user enters to storage.local
     and calls Anthropic through fetch on
-    https://api.anthropic.com/v1/messages, passing that key, the chat
-    messages and a system prompt. src/sidebar/SidebarApp.tsx builds the
-    system prompt on every message from the title, URL and text of the page
-    in the active tab, when it can read them. Found fetch
-    (src/content/scripts.ts, src/lib/client.ts), storage.local
-    (src/lib/client.ts). Not found: XMLHttpRequest, WebSocket, sendBeacon,
-    EventSource, storage.sync, storage.session.
+    https://api.anthropic.com/v1/messages, passing that key and the chat
+    messages. src/sidebar/SidebarApp.tsx adds a system prompt with the
+    title, URL and text of the page in the active tab only while the user
+    has Include this page checked. The box starts unchecked, the page is
+    read when the user checks it, and it clears when the tab goes to another
+    URL or the user switches tabs. Found fetch (src/content/scripts.ts,
+    src/lib/client.ts), storage.local (src/lib/client.ts). Not found:
+    XMLHttpRequest, WebSocket, sendBeacon, EventSource, storage.sync,
+    storage.session.
   <!-- Every kind of data the extension collects, stores or sends, as its
   owner declares it. Chrome, Edge and Apple each ask it again on their
   dashboards. -->
@@ -85,13 +87,15 @@ language code and holding the same Name, Summary and Description lines. -->
   - Code facts, from the template's own source and not its npm packages:
     src/lib/client.ts writes the API key the user enters to storage.local
     and calls Anthropic through fetch on
-    https://api.anthropic.com/v1/messages, passing that key, the chat
-    messages and a system prompt. src/sidebar/SidebarApp.tsx builds the
-    system prompt on every message from the title, URL and text of the page
-    in the active tab, when it can read them. Found fetch
-    (src/content/scripts.ts, src/lib/client.ts), storage.local
-    (src/lib/client.ts). Not found: XMLHttpRequest, WebSocket, sendBeacon,
-    EventSource, storage.sync, storage.session.
+    https://api.anthropic.com/v1/messages, passing that key and the chat
+    messages. src/sidebar/SidebarApp.tsx adds a system prompt with the
+    title, URL and text of the page in the active tab only while the user
+    has Include this page checked. The box starts unchecked, the page is
+    read when the user checks it, and it clears when the tab goes to another
+    URL or the user switches tabs. Found fetch (src/content/scripts.ts,
+    src/lib/client.ts), storage.local (src/lib/client.ts). Not found:
+    XMLHttpRequest, WebSocket, sendBeacon, EventSource, storage.sync,
+    storage.session.
   <!-- Mirrors browser_specific_settings.gecko.data_collection_permissions
   in the manifest. AMO reads the manifest, so the two must agree. -->
 
@@ -123,8 +127,8 @@ the extension to work" fails review on every store. -->
   panel. Requested on Chromium only.
 - storage: Persists the user's settings and preferences locally on the
   device.
-- tabs: Reads the active tab's URL and title so the interface can reference
-  the page the user is viewing.
+- tabs: Finds the tab to read when the user checks Include this page, and
+  clears that choice when the tab's URL changes.
 - Host permission <all_urls>: The content script runs on the pages the user
   visits to render the extension's on-page interface. Narrow this to the
   specific sites your extension needs before submitting.

@@ -128,8 +128,8 @@ async function findPageTab(askingTabId: number | undefined) {
     .sort((one, two) => (two.lastAccessed ?? 0) - (one.lastAccessed ?? 0))[0]
 }
 
-// The sidebar asks for the active tab's page context on every browser, so this
-// listener stays outside the browser branches above.
+// The sidebar asks for the page only when the user checks "Include this page".
+// Every browser needs this, so it stays outside the browser branches above.
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type !== 'getActiveTabContext') return
 
@@ -157,7 +157,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return
       }
 
-      sendResponse({ok: true, context})
+      sendResponse({
+        ok: true,
+        page: {...context, tabId: tab.id, sidebarTabId: askingTabId}
+      })
     } catch (err) {
       const error = err instanceof Error ? err.message : String(err)
       sendResponse({ok: false, error})
