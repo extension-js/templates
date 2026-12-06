@@ -515,7 +515,7 @@ const OVERRIDES = {
     extra:
       'Conversational sidebar wired to the [Anthropic SDK](https://docs.anthropic.com/). ' +
       'Paste a key the first time you open the panel (it lives in ' +
-      '`chrome.storage.local` and never leaves the device) and chat with ' +
+      '`chrome.storage.local` and is sent only to Anthropic) and chat with ' +
       "Claude inline next to whatever page you're on. Shares its layout " +
       'and shadcn/ui primitives with the `ai-chatgpt`, `ai-gemini`, ' +
       'and `ai-perplexity` siblings; only the SDK and brand accent change.'
@@ -525,7 +525,7 @@ const OVERRIDES = {
     extra:
       'Conversational sidebar wired to the [OpenAI SDK](https://platform.openai.com/docs/api-reference/chat). ' +
       'Paste an `sk-...` key the first time you open the panel (it lives ' +
-      'in `chrome.storage.local` and never leaves the device) and chat with ' +
+      'in `chrome.storage.local` and is sent only to OpenAI) and chat with ' +
       "ChatGPT inline next to whatever page you're on. Shares its layout " +
       'and shadcn/ui primitives with the `ai-claude`, `ai-gemini`, ' +
       'and `ai-perplexity` siblings; only the SDK and brand accent change.'
@@ -535,7 +535,7 @@ const OVERRIDES = {
     extra:
       'Conversational sidebar wired to the [Google Generative AI SDK](https://ai.google.dev/gemini-api/docs). ' +
       'Paste a Google AI Studio key the first time you open the panel (it ' +
-      'lives in `chrome.storage.local` and never leaves the device) and chat ' +
+      'lives in `chrome.storage.local` and is sent only to Google) and chat ' +
       "with Gemini inline next to whatever page you're on. Shares its " +
       'layout and shadcn/ui primitives with the `ai-claude`, ' +
       '`ai-chatgpt`, and `ai-perplexity` siblings; only the SDK ' +
@@ -548,8 +548,8 @@ const OVERRIDES = {
       ': online-search-grounded models served through an OpenAI-compatible ' +
       'endpoint, so the same `openai` SDK is reused with a different ' +
       '`baseURL`. Paste a `pplx-...` key the first time you open the ' +
-      'panel (it lives in `chrome.storage.local` and never leaves the ' +
-      'device) and ask Perplexity questions that get answered with live ' +
+      'panel (it lives in `chrome.storage.local` and is sent only to ' +
+      'Perplexity) and ask Perplexity questions that get answered with live ' +
       'citations. Shares its layout and shadcn/ui primitives with the ' +
       '`ai-claude`, `ai-chatgpt`, and `ai-gemini` siblings.'
   },
