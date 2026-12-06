@@ -14,7 +14,7 @@ const WIDTH = 76
 
 // The date the template text last changed. `extension create` rewrites this
 // line to the scaffold date, so the catalog copy only has to stay honest.
-const TEMPLATE_UPDATED = '2026-11-28'
+const TEMPLATE_UPDATED = '2026-12-05'
 
 // Mozilla wants a reproducible build for a bundled package, so the reviewer
 // notes name a toolchain. CI builds the catalog on Node 22 (ci.yml).
@@ -359,10 +359,10 @@ export function renderStoreMd({manifest, packageJson, seed, slug}) {
     '',
     ...bullet(
       'Category',
-      'TODO one per store, for example Productivity (Chrome Web Store, Firefox Add-ons, Edge Add-ons), Utilities (App Store)'
+      'TODO one per store, for example Tools (Chrome Web Store), Other (Firefox Add-ons), Productivity (Edge Add-ons), Utilities (App Store)'
     ),
     ...note(
-      'One category per store, the store names in parentheses stay out of the value. One of them must be an App Store category (Productivity or Utilities): Apple refuses an upload without a primary category.'
+      'One category per store, the store names in parentheses stay out of the value. Chrome takes a category, never a group heading: Tools, not Productivity. One of them must be an App Store category (Productivity or Utilities): Apple refuses an upload without a primary category.'
     ),
     ...bullet('Language', language),
     ...bullet('License', license),
