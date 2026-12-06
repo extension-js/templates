@@ -1,6 +1,10 @@
 import type {PageContext} from '../content/scripts'
 
-export type {PageContext}
+export interface IncludedPage extends PageContext {
+  tabId: number
+  // Set only on Safari, where the sidebar is a tab of its own.
+  sidebarTabId?: number
+}
 
 // Firefox Manifest V2 returns promises only from the browser namespace, so
 // every awaited call goes through it when it exists.
@@ -8,20 +12,40 @@ const ext = globalThis.browser ?? chrome
 
 interface ContextResponse {
   ok: boolean
-  context?: PageContext
+  page?: IncludedPage
   error?: string
 }
 
-export async function getActiveTabContext(): Promise<PageContext | null> {
+export async function getActiveTabContext(): Promise<IncludedPage | null> {
   try {
     const response = (await ext.runtime.sendMessage({
       type: 'getActiveTabContext'
     })) as ContextResponse | undefined
-    if (!response?.ok || !response.context) return null
+    if (!response?.ok || !response.page) return null
 
-    return response.context
+    return response.page
   } catch {
     return null
+  }
+}
+
+// Calls onLeave when the tab goes to another URL or the user picks another tab.
+// Returns a function that stops watching.
+export function watchPageLeave(page: IncludedPage, onLeave: () => void) {
+  const handleUpdated = (tabId: number, changes: {url?: string}) => {
+    if (tabId === page.tabId && changes.url) onLeave()
+  }
+
+  const handleActivated = ({tabId}: {tabId: number}) => {
+    if (tabId !== page.tabId && tabId !== page.sidebarTabId) onLeave()
+  }
+
+  chrome.tabs.onUpdated.addListener(handleUpdated)
+  chrome.tabs.onActivated.addListener(handleActivated)
+
+  return () => {
+    chrome.tabs.onUpdated.removeListener(handleUpdated)
+    chrome.tabs.onActivated.removeListener(handleActivated)
   }
 }
 

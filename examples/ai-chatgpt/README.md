@@ -37,7 +37,8 @@ src/
 │   │   └── scroll-area.tsx
 │   ├── ApiKeyForm.tsx
 │   ├── ChatInput.tsx
-│   └── ChatMessage.tsx
+│   ├── ChatMessage.tsx
+│   └── PageToggle.tsx
 ├── content/
 │   ├── ContentApp.ts
 │   ├── scripts.ts

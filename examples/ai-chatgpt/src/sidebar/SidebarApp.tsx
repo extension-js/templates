@@ -1,10 +1,11 @@
 import {useState, useEffect, useRef} from 'react'
-import {Settings, Trash2, Loader2, Globe} from 'lucide-react'
+import {Settings, Trash2, Loader2} from 'lucide-react'
 import {Button} from '../components/ui/button'
 import {ScrollArea} from '../components/ui/scroll-area'
 import ApiKeyForm from '../components/ApiKeyForm'
 import ChatMessage from '../components/ChatMessage'
 import ChatInput from '../components/ChatInput'
+import PageToggle from '../components/PageToggle'
 import {
   getApiKey,
   setApiKey,
@@ -14,8 +15,9 @@ import {
 } from '../lib/client'
 import {
   getActiveTabContext,
+  watchPageLeave,
   buildSystemPrompt,
-  type PageContext
+  type IncludedPage
 } from '../lib/page-context'
 
 const PRODUCT_NAME = 'ChatGPT'
@@ -73,7 +75,9 @@ export default function SidebarApp() {
   const [messages, setMessages] = useState<Message[]>([])
   const [isStreaming, setIsStreaming] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [pageContext, setPageContext] = useState<PageContext | null>(null)
+  // Never stored, so every page starts with nothing included.
+  const [includedPage, setIncludedPage] = useState<IncludedPage | null>(null)
+  const [pageUnreadable, setPageUnreadable] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -84,8 +88,10 @@ export default function SidebarApp() {
   }, [])
 
   useEffect(() => {
-    getActiveTabContext().then(setPageContext)
-  }, [])
+    if (!includedPage) return
+
+    return watchPageLeave(includedPage, () => setIncludedPage(null))
+  }, [includedPage])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({behavior: 'smooth'})
@@ -108,6 +114,13 @@ export default function SidebarApp() {
     setError(null)
   }
 
+  // The page is read here, when the user asks for it, and nowhere else.
+  async function handleIncludePage(include: boolean) {
+    const page = include ? await getActiveTabContext() : null
+    setIncludedPage(page)
+    setPageUnreadable(include && !page)
+  }
+
   async function handleSend(content: string) {
     if (!apiKey) return
 
@@ -118,11 +131,8 @@ export default function SidebarApp() {
     setIsStreaming(true)
 
     try {
-      const fresh = await getActiveTabContext()
-      if (fresh) setPageContext(fresh)
-
-      const systemPrompt = fresh
-        ? buildSystemPrompt(fresh, PRODUCT_NAME)
+      const systemPrompt = includedPage
+        ? buildSystemPrompt(includedPage, PRODUCT_NAME)
         : undefined
       const response = await sendMessage(apiKey, updatedMessages, systemPrompt)
       setMessages([...updatedMessages, {role: 'assistant', content: response}])
@@ -143,24 +153,10 @@ export default function SidebarApp() {
     )
   }
 
-  const pageContextChip = (
-    <div className="flex items-center gap-2 border-b bg-muted/30 px-4 py-1.5 text-xs text-muted-foreground">
-      <Globe className="size-3.5 shrink-0" />
-      <span className="truncate">
-        {pageContext
-          ? `Chatting about: ${pageContext.title || pageContext.url}`
-          : 'No page context (open a regular web page)'}
-      </span>
-    </div>
-  )
-
   if (!apiKey) {
     return (
-      <div className="flex h-screen flex-col">
-        {pageContextChip}
-        <div className="flex-1 overflow-auto">
-          <ApiKeyForm onSubmit={handleApiKeySubmit} />
-        </div>
+      <div className="h-screen overflow-auto">
+        <ApiKeyForm onSubmit={handleApiKeySubmit} />
       </div>
     )
   }
@@ -169,15 +165,13 @@ export default function SidebarApp() {
     <div className="flex h-screen flex-col">
       <Header onClearChat={handleClearChat} onChangeKey={handleReset} />
 
-      {pageContextChip}
-
       {/* Messages */}
       <ScrollArea className="flex-1">
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center p-8 text-center">
             <p className="text-sm text-muted-foreground">
-              Ask {PRODUCT_NAME} about the active tab. Your conversation stays
-              in this sidebar.
+              Ask {PRODUCT_NAME} anything. Check &quot;Include this page&quot;
+              to send the page you are viewing with your messages.
             </p>
           </div>
         ) : (
@@ -199,6 +193,11 @@ export default function SidebarApp() {
       )}
 
       {/* Input */}
+      <PageToggle
+        page={includedPage}
+        unreadable={pageUnreadable}
+        onChange={handleIncludePage}
+      />
       <ChatInput onSend={handleSend} disabled={isStreaming} />
     </div>
   )
