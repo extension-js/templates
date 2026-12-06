@@ -3,7 +3,7 @@
   "sourceRepo": "extension-js/templates",
   "generatorVersion": "2",
   "commit": "main",
-  "generatedAt": "2026-12-03T17:30:07.983Z",
+  "generatedAt": "2026-12-06T17:48:35.933Z",
   "templates": [
     {
       "slug": "action",
@@ -426,7 +426,7 @@
         "Run npm run dev to launch the extension",
         "Open any web page and click the extension icon to open the sidebar",
         "Enter your ChatGPT API key (from platform.openai.com)",
-        "Ask ChatGPT about the active tab, and the content script feeds the page text into the conversation"
+        "Check Include this page and ask ChatGPT about it, and the content script feeds the page text into the conversation"
       ],
       "useCases": [
         "Chat with the active tab's content using ChatGPT",
@@ -441,6 +441,7 @@
         "examples/ai-chatgpt/src/components/ApiKeyForm.tsx",
         "examples/ai-chatgpt/src/components/ChatInput.tsx",
         "examples/ai-chatgpt/src/components/ChatMessage.tsx",
+        "examples/ai-chatgpt/src/components/PageToggle.tsx",
         "examples/ai-chatgpt/src/components/ui/button.tsx",
         "examples/ai-chatgpt/src/components/ui/card.tsx",
         "examples/ai-chatgpt/src/components/ui/scroll-area.tsx",
@@ -518,7 +519,7 @@
         "Run npm run dev to launch the extension",
         "Open any web page and click the extension icon to open the sidebar",
         "Enter your Claude API key (from console.anthropic.com)",
-        "Ask Claude about the active tab, and the content script feeds the page text into the conversation"
+        "Check Include this page and ask Claude about it, and the content script feeds the page text into the conversation"
       ],
       "useCases": [
         "Chat with the active tab's content using Claude",
@@ -533,6 +534,7 @@
         "examples/ai-claude/src/components/ApiKeyForm.tsx",
         "examples/ai-claude/src/components/ChatInput.tsx",
         "examples/ai-claude/src/components/ChatMessage.tsx",
+        "examples/ai-claude/src/components/PageToggle.tsx",
         "examples/ai-claude/src/components/ui/button.tsx",
         "examples/ai-claude/src/components/ui/card.tsx",
         "examples/ai-claude/src/components/ui/scroll-area.tsx",
@@ -610,7 +612,7 @@
         "Run npm run dev to launch the extension",
         "Open any web page and click the extension icon to open the sidebar",
         "Enter your Gemini API key (from aistudio.google.com)",
-        "Ask Gemini about the active tab, and the content script feeds the page text into the conversation"
+        "Check Include this page and ask Gemini about it, and the content script feeds the page text into the conversation"
       ],
       "useCases": [
         "Chat with the active tab's content using Gemini",
@@ -625,6 +627,7 @@
         "examples/ai-gemini/src/components/ApiKeyForm.tsx",
         "examples/ai-gemini/src/components/ChatInput.tsx",
         "examples/ai-gemini/src/components/ChatMessage.tsx",
+        "examples/ai-gemini/src/components/PageToggle.tsx",
         "examples/ai-gemini/src/components/ui/button.tsx",
         "examples/ai-gemini/src/components/ui/card.tsx",
         "examples/ai-gemini/src/components/ui/scroll-area.tsx",
@@ -702,7 +705,7 @@
         "Run npm run dev to launch the extension",
         "Open any web page and click the extension icon to open the sidebar",
         "Enter your Perplexity API key (from perplexity.ai/settings/api)",
-        "Ask Perplexity about the active tab, and the content script feeds the page text into the conversation"
+        "Check Include this page and ask Perplexity about it, and the content script feeds the page text into the conversation"
       ],
       "useCases": [
         "Chat with the active tab's content using Perplexity",
@@ -717,6 +720,7 @@
         "examples/ai-perplexity/src/components/ApiKeyForm.tsx",
         "examples/ai-perplexity/src/components/ChatInput.tsx",
         "examples/ai-perplexity/src/components/ChatMessage.tsx",
+        "examples/ai-perplexity/src/components/PageToggle.tsx",
         "examples/ai-perplexity/src/components/ui/button.tsx",
         "examples/ai-perplexity/src/components/ui/card.tsx",
         "examples/ai-perplexity/src/components/ui/scroll-area.tsx",
