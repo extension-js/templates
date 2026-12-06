@@ -2,6 +2,10 @@ import type {PageContext} from '../content/scripts'
 
 export type {PageContext}
 
+// Firefox Manifest V2 returns promises only from the browser namespace, so
+// every awaited call goes through it when it exists.
+const ext = globalThis.browser ?? chrome
+
 interface ContextResponse {
   ok: boolean
   context?: PageContext
@@ -10,7 +14,7 @@ interface ContextResponse {
 
 export async function getActiveTabContext(): Promise<PageContext | null> {
   try {
-    const response = (await chrome.runtime.sendMessage({
+    const response = (await ext.runtime.sendMessage({
       type: 'getActiveTabContext'
     })) as ContextResponse | undefined
     if (!response?.ok || !response.context) return null

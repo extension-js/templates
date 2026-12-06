@@ -1,5 +1,9 @@
 import type {PageContext} from './content/scripts'
 
+// Firefox Manifest V2 returns promises only from the browser namespace, so
+// every awaited call goes through it when it exists.
+const ext = globalThis.browser ?? chrome
+
 console.log(
   '[From the background context] Hello from the background worker/script!'
 )
@@ -108,7 +112,7 @@ async function findPageTab(askingTabId: number | undefined) {
     tab.id !== askingTabId &&
     !String(tab.url || '').startsWith(extensionOrigin)
 
-  const active = await chrome.tabs.query({
+  const active = await ext.tabs.query({
     active: true,
     lastFocusedWindow: true
   })
@@ -117,7 +121,7 @@ async function findPageTab(askingTabId: number | undefined) {
 
   if (fromActive) return fromActive
 
-  const all = await chrome.tabs.query({lastFocusedWindow: true})
+  const all = await ext.tabs.query({lastFocusedWindow: true})
 
   return all
     .filter(isPageTab)
@@ -143,7 +147,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return
       }
 
-      const context = (await chrome.tabs.sendMessage(tab.id, {
+      const context = (await ext.tabs.sendMessage(tab.id, {
         type: 'getPageContext'
       })) as PageContext | undefined
 

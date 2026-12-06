@@ -8,6 +8,10 @@ export interface Message {
   content: string
 }
 
+// Firefox Manifest V2 returns promises only from the browser namespace, so
+// every awaited call goes through it when it exists.
+const ext = globalThis.browser ?? chrome
+
 const STORAGE_KEY = 'claude_api_key'
 const API_URL = 'https://api.anthropic.com/v1/messages'
 const API_VERSION = '2023-06-01'
@@ -15,17 +19,17 @@ const DEFAULT_MODEL = 'claude-sonnet-4-20250514'
 const DEFAULT_MAX_TOKENS = 1024
 
 export async function getApiKey(): Promise<string | null> {
-  const result = await chrome.storage.local.get(STORAGE_KEY)
+  const result = await ext.storage.local.get(STORAGE_KEY)
 
   return result[STORAGE_KEY] ?? null
 }
 
 export async function setApiKey(key: string): Promise<void> {
-  await chrome.storage.local.set({[STORAGE_KEY]: key})
+  await ext.storage.local.set({[STORAGE_KEY]: key})
 }
 
 export async function removeApiKey(): Promise<void> {
-  await chrome.storage.local.remove(STORAGE_KEY)
+  await ext.storage.local.remove(STORAGE_KEY)
 }
 
 interface AnthropicResponse {
