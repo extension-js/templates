@@ -14,7 +14,7 @@ const WIDTH = 76
 
 // The date the template text last changed. `extension create` rewrites this
 // line to the scaffold date, so the catalog copy only has to stay honest.
-const TEMPLATE_UPDATED = '2026-12-05'
+const TEMPLATE_UPDATED = '2026-12-06'
 
 // Mozilla wants a reproducible build for a bundled package, so the reviewer
 // notes name a toolchain. CI builds the catalog on Node 22 (ci.yml).
@@ -29,6 +29,47 @@ const BROWSER_PREFIX_LABELS = {
   safari: 'Safari',
   webkit: 'Safari'
 }
+
+const OWNER_TODO = 'TODO (owner)'
+
+const AGE_RATING_ROWS = [
+  'Violence, mature or suggestive themes, profanity, horror, medical or drug references, gambling, contests',
+  'Parental controls, age assurance',
+  'Unrestricted web access',
+  'User generated content, social media, messaging',
+  'Advertising',
+  'Loot boxes or similar in-app purchases'
+]
+
+// A store holds the owner to these answers, so a template never gives one.
+const OWNER_ROWS = [
+  '- Data collected',
+  '- Firefox data collection',
+  'Remote code',
+  ...AGE_RATING_ROWS.map((row) => `- ${row}`)
+]
+
+const NETWORK_CALLS = [
+  ['fetch', /\bfetch\(/],
+  ['XMLHttpRequest', /\bXMLHttpRequest\b/],
+  ['WebSocket', /\bWebSocket\b/],
+  ['sendBeacon', /\bsendBeacon\(/],
+  ['EventSource', /\bEventSource\b/]
+]
+
+const STORAGE_CALLS = ['local', 'sync', 'session'].map((area) => [
+  `storage.${area}`,
+  new RegExp(`\\bstorage\\.${area}\\.(get|set|remove|clear)\\(`)
+])
+
+const REMOTE_CODE_CALLS = [
+  ['remote script tag', /<script\b[^>]*\bsrc=["'](https?:)?\/\//i],
+  ['remote import', /\b(from|import)\s*\(?\s*["'`]https?:/],
+  ['importScripts', /\bimportScripts\(/],
+  ['eval', /(?<!\.)\beval\(/],
+  ['inspectedWindow.eval', /\binspectedWindow\.eval\(/],
+  ['new Function', /\bnew Function\(/]
+]
 
 function parseArgs(argv) {
   const opts = {check: false, only: null, examplesDir: null}
@@ -101,6 +142,63 @@ export function collectExamples(examplesDir, only = null) {
       return {slug, dir, manifestPath}
     })
     .filter((example) => example.manifestPath)
+}
+
+// Reads the files the template ships as extension code. Specs, test helpers
+// and tool configs never reach the package.
+function readSources(exampleDir) {
+  return walk(exampleDir, (p) => {
+    const file = path.relative(exampleDir, p).split(path.sep).join('/')
+
+    return (
+      /\.(m?[jt]sx?|html|vue|svelte)$/.test(file) &&
+      !/\.(d|spec|test|config)\.m?[jt]sx?$/.test(file) &&
+      !/(^|\/)(e2e|\.[^/]+)\//.test(file)
+    )
+  })
+    .sort()
+    .map((p) => ({
+      file: path.relative(exampleDir, p).split(path.sep).join('/'),
+      text: fs.readFileSync(p, 'utf8')
+    }))
+}
+
+// States where the source calls what. It never says what the extension does
+// with data, because that sentence is the owner's declaration.
+function callSites(sources, calls) {
+  const found = []
+  const absent = []
+
+  for (const [name, pattern] of calls) {
+    const files = sources
+      .filter(({text}) => pattern.test(text))
+      .map(({file}) => file)
+
+    if (files.length) found.push(`${name} (${files.join(', ')})`)
+    else absent.push(name)
+  }
+
+  return [
+    found.length ? `Found ${found.join(', ')}.` : '',
+    absent.length ? `Not found: ${absent.join(', ')}.` : ''
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
+
+export function codeFacts(exampleDir) {
+  const sources = readSources(exampleDir)
+
+  return {
+    data: callSites(sources, [...NETWORK_CALLS, ...STORAGE_CALLS]),
+    remoteCode: callSites(sources, REMOTE_CODE_CALLS)
+  }
+}
+
+export function answeredOwnerRows(storeMd) {
+  const text = storeMd.replace(/\s+/g, ' ')
+
+  return OWNER_ROWS.filter((row) => !text.includes(` ${row}: ${OWNER_TODO}`))
 }
 
 function splitPrefix(key) {
@@ -243,7 +341,7 @@ function firefoxDataCollection(manifest) {
   const declared = settings?.gecko?.data_collection_permissions
 
   if (!declared) {
-    return 'TODO (declare browser_specific_settings.gecko.data_collection_permissions before submitting to addons.mozilla.org, see https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/)'
+    return `${OWNER_TODO}. Declare browser_specific_settings.gecko.data_collection_permissions before submitting to addons.mozilla.org, see https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/`
   }
 
   const required = (declared.required || []).filter((p) => p !== 'none')
@@ -281,19 +379,25 @@ const note = (text) =>
   wrap(text, {first: '  <!-- ', indent: '  '}).map((l, i, a) =>
     i === a.length - 1 ? `${l} -->` : l
   )
+const factLine = (text) =>
+  wrap(
+    `Code facts, from the template's own source and not its npm packages: ${text}`,
+    {first: '  - ', indent: '    '}
+  )
 const paragraph = (text) => wrap(text)
 
 // The reader keeps a value as one field only while its continuation lines
 // stay indented, and it drops a value that still starts with TODO.
-export function renderStoreMd({manifest, packageJson, seed, slug}) {
+export function renderStoreMd({manifest, packageJson, seed, slug, facts}) {
   const name = seed.name || manifest.name || slug
   const summary = seed.summary || manifest.description || 'TODO one sentence'
   const singlePurpose = seed.singlePurpose || summary
   const license = packageJson?.license || 'TODO an SPDX identifier such as MIT'
   const language = manifest.default_locale || 'en'
-  const dataCollected =
-    seed.dataCollected ||
-    "TODO (the extension's owner declares what it collects)"
+  const dataFacts = [seed.dataFacts, facts.data].filter(Boolean).join(' ')
+  const remoteCodeFacts = [seed.remoteCodeFacts, facts.remoteCode]
+    .filter(Boolean)
+    .join(' ')
   const bullets = requestedBullets(manifest)
   const justifications = seed.justifications || {}
   const reviewerHints = seed.reviewerHints ? ` ${seed.reviewerHints}` : ''
@@ -390,11 +494,16 @@ export function renderStoreMd({manifest, packageJson, seed, slug}) {
     ...note(
       'The only place this URL lives. The readers take the first http or https address on this line, so leave no sample address here.'
     ),
-    ...bullet('Data collected', dataCollected),
+    ...bullet(
+      'Data collected',
+      `${OWNER_TODO}. Declare what the extension collects.`
+    ),
+    ...factLine(dataFacts),
     ...note(
       'Every kind of data the extension collects, stores or sends, as its owner declares it. Chrome, Edge and Apple each ask it again on their dashboards.'
     ),
     ...bullet('Firefox data collection', firefoxDataCollection(manifest)),
+    ...factLine(dataFacts),
     ...note(
       'Mirrors browser_specific_settings.gecko.data_collection_permissions in the manifest. AMO reads the manifest, so the two must agree.'
     ),
@@ -459,8 +568,9 @@ export function renderStoreMd({manifest, packageJson, seed, slug}) {
   add(
     '',
     ...paragraph(
-      'Remote code: none. Every script ships inside the package, which is the ' +
-        'answer to the remote code question on Chrome and Edge.'
+      `Remote code: ${OWNER_TODO}. Answer the remote code question on Chrome and ` +
+        "Edge. Code facts, from the template's own source and not its npm " +
+        `packages: ${remoteCodeFacts}`
     ),
     '',
     '### Test instructions',
@@ -563,19 +673,13 @@ export function renderStoreMd({manifest, packageJson, seed, slug}) {
     '### Age rating',
     '',
     ...paragraph(
-      "Apple's questionnaire is answered in full on every push. None applies " +
-        'unless a line below says otherwise.'
+      "Apple's questionnaire, answered by the owner. It asks about the " +
+        'content, so the code holds no answer. An extension.dev push sends ' +
+        "Apple's none value for every question left open here, so check the " +
+        'age rating in App Store Connect before sending the app to review.'
     ),
     '',
-    ...bullet(
-      'Violence, mature or suggestive themes, profanity, horror, medical or drug references, gambling, contests',
-      'none'
-    ),
-    '- Parental controls, age assurance: none',
-    '- Unrestricted web access: none',
-    '- User generated content, social media, messaging: none',
-    '- Advertising: none',
-    '- Loot boxes or similar in-app purchases: none',
+    ...AGE_RATING_ROWS.flatMap((row) => bullet(row, OWNER_TODO)),
     '',
     ...paragraph(
       'App Privacy, and today the age rating and the availability in all 175 ' +
@@ -609,7 +713,22 @@ export function renderExample(example) {
   const metaPath = path.join(example.dir, META_FILENAME)
   const seed = fs.existsSync(metaPath) ? readJson(metaPath).store || {} : {}
 
-  return renderStoreMd({manifest, packageJson, seed, slug: example.slug})
+  const storeMd = renderStoreMd({
+    manifest,
+    packageJson,
+    seed,
+    slug: example.slug,
+    facts: codeFacts(example.dir)
+  })
+  const answered = answeredOwnerRows(storeMd)
+
+  if (answered.length) {
+    throw new Error(
+      `${example.slug}: STORE.md must leave these rows as "${OWNER_TODO}", only the extension's owner answers them: ${answered.join(' | ')}`
+    )
+  }
+
+  return storeMd
 }
 
 function main() {
@@ -650,14 +769,14 @@ function main() {
       console.error(
         `generate-store-md: ${stale.length} of ${examples.length} STORE.md files differ from what the generator writes:\n` +
           stale.map((line) => `  ${line}`).join('\n') +
-          '\nEdit the manifest or the store seed in template.meta.json, then run pnpm catalog:store-md.'
+          '\nSTORE.md follows the manifest, the store seed in template.meta.json and the call sites in the source. Run pnpm catalog:store-md.'
       )
 
       process.exit(1)
     }
 
     console.log(
-      `generate-store-md: ${examples.length} STORE.md files match their manifest and seed`
+      `generate-store-md: ${examples.length} STORE.md files match their manifest, seed and source, and leave every declaration to the owner`
     )
 
     return
