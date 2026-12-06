@@ -12,7 +12,7 @@ Apple's App Privacy and age rating) stay by hand and are listed under each
 store below. The HTML comments carry each field's format and limits, and the
 readers ignore them.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Listing
 
@@ -64,18 +64,32 @@ language code and holding the same Name, Summary and Description lines. -->
   once any data is handled)
   <!-- The only place this URL lives. The readers take the first http or
   https address on this line, so leave no sample address here. -->
-- Data collected: The user's own API key for OpenAI, kept in the browser's
-  extension storage on the device and sent only to OpenAI. The messages the
-  user types into the extension, sent to OpenAI to get an answer and only
-  when the user sends them. The text of the page the user is viewing, sent
-  to OpenAI only when the user asks about that page.
+- Data collected: TODO (owner). Declare what the extension collects.
+  - Code facts, from the template's own source and not its npm packages:
+    src/lib/client.ts writes the API key the user enters to storage.local
+    and calls OpenAI through the openai package, passing that key, the chat
+    messages and a system prompt. src/sidebar/SidebarApp.tsx builds the
+    system prompt on every message from the title, URL and text of the page
+    in the active tab, when it can read them. Found fetch
+    (src/content/scripts.ts), storage.local (src/lib/client.ts). Not found:
+    XMLHttpRequest, WebSocket, sendBeacon, EventSource, storage.sync,
+    storage.session.
   <!-- Every kind of data the extension collects, stores or sends, as its
   owner declares it. Chrome, Edge and Apple each ask it again on their
   dashboards. -->
-- Firefox data collection: TODO (declare
+- Firefox data collection: TODO (owner). Declare
   browser_specific_settings.gecko.data_collection_permissions before
   submitting to addons.mozilla.org, see
-  https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/)
+  https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/
+  - Code facts, from the template's own source and not its npm packages:
+    src/lib/client.ts writes the API key the user enters to storage.local
+    and calls OpenAI through the openai package, passing that key, the chat
+    messages and a system prompt. src/sidebar/SidebarApp.tsx builds the
+    system prompt on every message from the title, URL and text of the page
+    in the active tab, when it can read them. Found fetch
+    (src/content/scripts.ts), storage.local (src/lib/client.ts). Not found:
+    XMLHttpRequest, WebSocket, sendBeacon, EventSource, storage.sync,
+    storage.session.
   <!-- Mirrors browser_specific_settings.gecko.data_collection_permissions
   in the manifest. AMO reads the manifest, so the two must agree. -->
 
@@ -114,8 +128,10 @@ the extension to work" fails review on every store. -->
   specific sites your extension needs before submitting.
 - Content script match <all_urls>: TODO reason
 
-Remote code: none. Every script ships inside the package, which is the
-answer to the remote code question on Chrome and Edge.
+Remote code: TODO (owner). Answer the remote code question on Chrome and
+Edge. Code facts, from the template's own source and not its npm packages:
+Not found: remote script tag, remote import, importScripts, eval,
+inspectedWindow.eval, new Function.
 
 ### Test instructions
 
@@ -195,16 +211,18 @@ second version on.
 
 ### Age rating
 
-Apple's questionnaire is answered in full on every push. None applies unless
-a line below says otherwise.
+Apple's questionnaire, answered by the owner. It asks about the content, so
+the code holds no answer. An extension.dev push sends Apple's none value for
+every question left open here, so check the age rating in App Store Connect
+before sending the app to review.
 
 - Violence, mature or suggestive themes, profanity, horror, medical or drug
-  references, gambling, contests: none
-- Parental controls, age assurance: none
-- Unrestricted web access: none
-- User generated content, social media, messaging: none
-- Advertising: none
-- Loot boxes or similar in-app purchases: none
+  references, gambling, contests: TODO (owner)
+- Parental controls, age assurance: TODO (owner)
+- Unrestricted web access: TODO (owner)
+- User generated content, social media, messaging: TODO (owner)
+- Advertising: TODO (owner)
+- Loot boxes or similar in-app purchases: TODO (owner)
 
 App Privacy, and today the age rating and the availability in all 175
 territories as well, are confirmed by hand in App Store Connect. Run the

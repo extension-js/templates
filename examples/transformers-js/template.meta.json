@@ -18,6 +18,8 @@
   "video": "cTxqV5HXXWE",
   "store": {
     "summary": "Classifies pages and selections with on-device AI.",
+    "dataFacts": "src/background.js runs the model through @huggingface/transformers with env.allowLocalModels set to false, so the package fetches the model files from the Hugging Face Hub.",
+    "remoteCodeFacts": "src/background.js leaves env.backends.onnx.wasm.wasmPaths unset, so onnxruntime loads the WASM file the build bundles. The model files come from the Hugging Face Hub at run time.",
     "justifications": {
       "sidePanel": "Renders the extension's main interface in the browser side panel.",
       "storage": "Persists the user's settings and preferences locally on the device.",

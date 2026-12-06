@@ -28,7 +28,7 @@
   "video": "W9j9rUrevjI",
   "store": {
     "summary": "Adds a sidebar panel for chatting with Perplexity.",
-    "dataCollected": "The user's own API key for Perplexity, kept in the browser's extension storage on the device and sent only to Perplexity. The messages the user types into the extension, sent to Perplexity to get an answer and only when the user sends them. The text of the page the user is viewing, sent to Perplexity only when the user asks about that page.",
+    "dataFacts": "src/lib/client.ts writes the API key the user enters to storage.local and calls Perplexity through the openai package with the base URL https://api.perplexity.ai, passing that key, the chat messages and a system prompt. src/sidebar/SidebarApp.tsx builds the system prompt on every message from the title, URL and text of the page in the active tab, when it can read them.",
     "justifications": {
       "sidePanel": "Renders the extension's main interface in the browser side panel.",
       "storage": "Persists the user's settings and preferences locally on the device.",
