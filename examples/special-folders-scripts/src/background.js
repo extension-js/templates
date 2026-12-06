@@ -1,3 +1,7 @@
+// Firefox Manifest V2 returns promises only from the browser namespace, so
+// every awaited call goes through it when it exists.
+const ext = globalThis.browser ?? chrome
+
 console.log(
   '[From the background context] Hello from the background worker/script!'
 )
@@ -13,7 +17,7 @@ const SCRIPT_FILES = [
 ]
 
 async function injectScripts(tabId) {
-  await chrome.scripting.executeScript({
+  await ext.scripting.executeScript({
     target: {tabId},
     files: SCRIPT_FILES
   })
