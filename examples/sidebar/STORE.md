@@ -108,7 +108,7 @@ ask them. A reason that still starts with TODO is not sent. "Needed for
 the extension to work" fails review on every store. -->
 
 - sidePanel: Renders the extension's main interface in the browser side
-  panel.
+  panel. Requested on Chromium only.
 - Content script match <all_urls>: TODO reason
 
 Remote code: TODO (owner). Answer the remote code question on Chrome and

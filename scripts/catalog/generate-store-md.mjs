@@ -212,8 +212,9 @@ function splitPrefix(key) {
 }
 
 // Collects a manifest key across its plain and browser-prefixed spellings.
-// Each value records the prefixes that carry it, or null when every
-// spelling the manifest uses for that key (or the plain one) carries it.
+// Each value records the prefixes that carry it, or null when the plain key
+// or every one of two or more prefixed spellings carries it. A single prefix
+// with no plain key reaches no other browser, so its note stays.
 function mergedValues(manifest, base) {
   const byValue = new Map()
   const prefixes = new Set()
@@ -239,7 +240,8 @@ function mergedValues(manifest, base) {
 
   return [...byValue.entries()].map(([value, seen]) => {
     const everywhere =
-      seen.has('') || (!plain && [...prefixes].every((p) => seen.has(p)))
+      seen.has('') ||
+      (!plain && prefixes.size > 1 && [...prefixes].every((p) => seen.has(p)))
 
     return {
       value,
