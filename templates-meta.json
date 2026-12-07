@@ -3,7 +3,7 @@
   "sourceRepo": "extension-js/templates",
   "generatorVersion": "2",
   "commit": "main",
-  "generatedAt": "2026-12-06T17:48:35.933Z",
+  "generatedAt": "2026-12-07T11:19:18.198Z",
   "templates": [
     {
       "slug": "action",
@@ -2564,7 +2564,7 @@
           "hasEnv": false
         }
       },
-      "permissions": ["activeTab"],
+      "permissions": ["sidePanel"],
       "host_permissions": ["<all_urls>"],
       "optional_permissions": [],
       "featured": false,
