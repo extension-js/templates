@@ -105,8 +105,6 @@ the manifest requests, as the Chrome dashboard and the Edge Privacy page
 ask them. A reason that still starts with TODO is not sent. "Needed for
 the extension to work" fails review on every store. -->
 
-- activeTab: Grants temporary access to the page the user is on when they
-  invoke the extension, so it can act on that page only.
 - sidePanel: Renders the extension's main interface in the browser side
   panel. Requested on Chromium only.
 - Host permission <all_urls>: The content script runs on the pages the user
@@ -216,5 +214,5 @@ One line per version and store attempt with its outcome, newest first, for
 example "0.1.0: Chrome draft uploaded 2026-10-21, AMO upload refused 401 bad
 key pair, Edge draft pending".
 
-- 1.0.0 (unreleased): initial version from the new-browser-flags template.
-  Not yet submitted to any store.
+- 1.0.0 (unreleased): initial version from the newtab-browser-flags
+  template. Not yet submitted to any store.

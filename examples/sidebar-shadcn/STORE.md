@@ -108,7 +108,7 @@ ask them. A reason that still starts with TODO is not sent. "Needed for
 the extension to work" fails review on every store. -->
 
 - sidePanel: Renders the extension's main interface in the browser side
-  panel.
+  panel. Requested on Chromium only.
 - Content script match <all_urls>: The content script runs on the pages the
   user visits to render the extension's on-page interface. Narrow this to
   the specific sites your extension needs before submitting.
