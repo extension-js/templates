@@ -77,6 +77,8 @@
     "test:multi-browser": "playwright test --project=multi-browser",
     "test:reload": "playwright test --project=reload",
     "test:firefox": "playwright test --project=firefox",
+    "test:content-reload": "playwright test --project=content-reload --project=launched-content-reload --project=no-browser-content-reload",
+    "test:content-reload:firefox": "playwright test --project=firefox-content-reload",
     "postinstall": "node -e \"if (!process.env.CI) { require('child_process').execSync('playwright install --with-deps', {stdio: 'inherit'}); }\"",
     "prepublishOnly": "pnpm run artifacts:prepare",
     "format": "prettier --write \"**/*.{ts,tsx,md,js,mjs,json}\"",

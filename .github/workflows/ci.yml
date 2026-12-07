@@ -934,6 +934,79 @@ jobs:
           if-no-files-found: ignore
 
   # ──────────────────────────────────────────────────────────────────────────
+  # Content-script reload: an edit reaches an already-open tab with no
+  # navigation, on Chromium (CDP, launched, --no-browser) and on Firefox (RDP).
+  # Each test spawns its own `extension dev`, so no prebuilt dist is needed.
+  # Headless on both browsers. Runs in parallel with build-safari, the longest
+  # job, so it adds runner minutes but no wall-clock time to "CI passed".
+  # ──────────────────────────────────────────────────────────────────────────
+  e2e-content-reload:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    name: e2e-content-reload (${{ matrix.browser }})
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: ${{ inputs.cli-version && 'extension-js/templates' || github.repository }}
+          ref: ${{ inputs.cli-version && inputs.ref || '' }}
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Restore node_modules
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            node_modules
+            examples/*/node_modules
+          key: ${{ runner.os }}-node-${{ env.NODE_VERSION }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}${{ inputs.cli-version && format('-cli-{0}', inputs.cli-version) || '' }}
+
+      - name: Pin the CLI under test
+        if: ${{ inputs.cli-version != '' }}
+        run: node scripts/checks/pin-cli-under-test.mjs
+
+      - name: Restore Playwright browsers
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Content reload on Chromium
+        if: ${{ matrix.browser == 'chromium' }}
+        env:
+          CI: true
+          HEADLESS: true
+          SKIP_PREBUILD: 1
+          EXTENSION_BROWSER_FLAGS: --headless=new
+        run: pnpm test:content-reload --workers=1
+
+      - name: Content reload on Firefox
+        if: ${{ matrix.browser == 'firefox' }}
+        env:
+          CI: true
+          SKIP_PREBUILD: 1
+          MOZ_HEADLESS: 1
+        run: pnpm test:content-reload:firefox --workers=1
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: report-content-reload-${{ matrix.browser }}
+          path: |
+            e2e-report/
+            test-results.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # ──────────────────────────────────────────────────────────────────────────
   # Safari — every example through the converter and xcodebuild
   # Safari extensions build on macOS only, so this is the one macOS job. It
   # proves the build, not the run: nothing here opens Safari.
@@ -1006,6 +1079,7 @@ jobs:
       - e2e-small
       - e2e-assets
       - e2e-firefox
+      - e2e-content-reload
       - build-safari
     runs-on: ubuntu-24.04
     timeout-minutes: 5
