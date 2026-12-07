@@ -582,9 +582,9 @@ for (const name of PILL_CONTENT_TEMPLATES) {
   }
 }
 
-// new-browser-flags: inline-styled indicator (no shadow DOM)
+// newtab-browser-flags: inline-styled indicator (no shadow DOM)
 {
-  const name = 'new-browser-flags'
+  const name = 'newtab-browser-flags'
   const exampleDir = path.join(__dirname, name)
 
   if (fs.existsSync(path.join(exampleDir, 'src', 'manifest.json'))) {

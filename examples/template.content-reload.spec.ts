@@ -184,13 +184,13 @@ const envFilter = (process.env.CONTENT_RELOAD_EXAMPLES || '')
   .filter(Boolean)
 
 // Examples that opt out of this gate:
-// - new-browser-flags: kiosk mode + startingUrl chrome://newtab prevents us
+// - newtab-browser-flags: kiosk mode + startingUrl chrome://newtab prevents us
 //   from opening a normal http tab. Not a reload test.
 // - content-main-world: MAIN-world scripts run in the page context rather
 //   than the isolated world, and the reinject tracker's `[data-extension-root]`
 //   convention doesn't apply. Needs a dedicated MAIN-world reload test.
 const SKIP_EXAMPLES = new Set<string>([
-  'new-browser-flags',
+  'newtab-browser-flags',
   'content-main-world'
 ])
 
