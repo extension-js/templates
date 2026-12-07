@@ -151,7 +151,7 @@ const envFilter = (process.env.CONTENT_RELOAD_EXAMPLES || '')
 // scripts which the codebase already filters out for Firefox at the rule
 // layer — there's no reload to verify there.
 const SKIP_EXAMPLES = new Set<string>([
-  'new-browser-flags',
+  'newtab-browser-flags',
   'content-main-world'
 ])
 
