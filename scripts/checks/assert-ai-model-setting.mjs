@@ -62,6 +62,7 @@ if (offenders.length > 0) {
     `assert-ai-model-setting: ${offenders.length} problem(s):\n` +
       offenders.map((line) => `  - ${line}`).join('\n')
   )
+
   process.exit(1)
 }
 
