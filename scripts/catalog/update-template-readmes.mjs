@@ -518,7 +518,7 @@ const OVERRIDES = {
       '`chrome.storage.local` and is sent only to Anthropic) and chat with ' +
       "Claude inline next to whatever page you're on. Shares its layout " +
       'and shadcn/ui primitives with the `ai-chatgpt`, `ai-gemini`, ' +
-      'and `ai-perplexity` siblings; only the SDK and brand accent change.'
+      'and `ai-perplexity` siblings; only the SDK and brand accent change. The model is `DEFAULT_MODEL` in `src/lib/client.ts`. Change it there when the provider retires it.'
   },
   'ai-chatgpt': {
     title: 'AI Sidebar (ChatGPT / OpenAI) Example',
@@ -528,7 +528,7 @@ const OVERRIDES = {
       'in `chrome.storage.local` and is sent only to OpenAI) and chat with ' +
       "ChatGPT inline next to whatever page you're on. Shares its layout " +
       'and shadcn/ui primitives with the `ai-claude`, `ai-gemini`, ' +
-      'and `ai-perplexity` siblings; only the SDK and brand accent change.'
+      'and `ai-perplexity` siblings; only the SDK and brand accent change. The model is `DEFAULT_MODEL` in `src/lib/client.ts`. Change it there when the provider retires it.'
   },
   'ai-gemini': {
     title: 'AI Sidebar (Gemini / Google) Example',
@@ -539,7 +539,7 @@ const OVERRIDES = {
       "with Gemini inline next to whatever page you're on. Shares its " +
       'layout and shadcn/ui primitives with the `ai-claude`, ' +
       '`ai-chatgpt`, and `ai-perplexity` siblings; only the SDK ' +
-      'and brand accent change.'
+      'and brand accent change. The model is `DEFAULT_MODEL` in `src/lib/client.ts`. Change it there when the provider retires it.'
   },
   'ai-perplexity': {
     title: 'AI Sidebar (Perplexity) Example',
@@ -551,7 +551,7 @@ const OVERRIDES = {
       'panel (it lives in `chrome.storage.local` and is sent only to ' +
       'Perplexity) and ask Perplexity questions that get answered with live ' +
       'citations. Shares its layout and shadcn/ui primitives with the ' +
-      '`ai-claude`, `ai-chatgpt`, and `ai-gemini` siblings.'
+      '`ai-claude`, `ai-chatgpt`, and `ai-gemini` siblings. The model is `DEFAULT_MODEL` in `src/lib/client.ts`. Change it there when the provider retires it.'
   },
   'transformers-js': {
     title: 'Transformers.js Example',

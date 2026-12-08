@@ -15,7 +15,9 @@ const ext = globalThis.browser ?? chrome
 const STORAGE_KEY = 'claude_api_key'
 const API_URL = 'https://api.anthropic.com/v1/messages'
 const API_VERSION = '2023-06-01'
-const DEFAULT_MODEL = 'claude-sonnet-4-20250514'
+// The provider retires models. One it no longer serves is refused, and the
+// error says so and names this constant.
+const DEFAULT_MODEL = 'claude-sonnet-5-5'
 const DEFAULT_MAX_TOKENS = 1024
 
 export async function getApiKey(): Promise<string | null> {
@@ -35,6 +37,12 @@ export async function removeApiKey(): Promise<void> {
 interface AnthropicResponse {
   content?: Array<{type: string; text?: string}>
   error?: {type: string; message: string}
+}
+
+function modelRefused(detail: string): Error {
+  return new Error(
+    `Anthropic refused the model "${DEFAULT_MODEL}" (${detail}). Change DEFAULT_MODEL in src/lib/client.ts to a model your key can use.`
+  )
 }
 
 export async function sendMessage(
@@ -66,6 +74,10 @@ export async function sendMessage(
 
   if (!response.ok) {
     const detail = data?.error?.message || response.statusText
+
+    if (response.status === 404 || data?.error?.type === 'not_found_error') {
+      throw modelRefused(detail)
+    }
 
     throw new Error(`Anthropic API ${response.status}: ${detail}`)
   }

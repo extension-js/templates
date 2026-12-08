@@ -13,7 +13,7 @@
 
 **How it works**: The manifest registers a side panel (`chromium:side_panel` / `firefox:sidebar_action`) that loads a React + TypeScript page bundled from `src/sidebar/`. A content script mounts a React + TypeScript UI inside a Shadow DOM and applies scoped styles so the host page can't bleed through. On Chromium the in-page pill opens the panel. Firefox only opens a sidebar from a toolbar gesture, so the gecko build renders the pill inert with a hint to use the toolbar icon instead. Styles flow through Tailwind + PostCSS. UI is composed with Radix / shadcn primitives, lucide-react.
 
-Conversational sidebar wired to the [Anthropic SDK](https://docs.anthropic.com/). Paste a key the first time you open the panel (it lives in `chrome.storage.local` and is sent only to Anthropic) and chat with Claude inline next to whatever page you're on. Shares its layout and shadcn/ui primitives with the `ai-chatgpt`, `ai-gemini`, and `ai-perplexity` siblings; only the SDK and brand accent change.
+Conversational sidebar wired to the [Anthropic SDK](https://docs.anthropic.com/). Paste a key the first time you open the panel (it lives in `chrome.storage.local` and is sent only to Anthropic) and chat with Claude inline next to whatever page you're on. Shares its layout and shadcn/ui primitives with the `ai-chatgpt`, `ai-gemini`, and `ai-perplexity` siblings; only the SDK and brand accent change. The model is `DEFAULT_MODEL` in `src/lib/client.ts`. Change it there when the provider retires it.
 
 ## Try it locally
 

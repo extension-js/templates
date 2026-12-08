@@ -10,6 +10,9 @@ export interface Message {
 const ext = globalThis.browser ?? chrome
 
 const STORAGE_KEY = 'gemini_api_key'
+// The provider retires models. One it no longer serves is refused, and the
+// error says so and names this constant.
+const DEFAULT_MODEL = 'gemini-2.5-flash'
 
 export async function getApiKey(): Promise<string | null> {
   const result = await ext.storage.local.get(STORAGE_KEY)
@@ -25,6 +28,12 @@ export async function removeApiKey(): Promise<void> {
   await ext.storage.local.remove(STORAGE_KEY)
 }
 
+function modelRefused(detail: string): Error {
+  return new Error(
+    `Google refused the model "${DEFAULT_MODEL}" (${detail}). Change DEFAULT_MODEL in src/lib/client.ts to a model your key can use.`
+  )
+}
+
 export async function sendMessage(
   apiKey: string,
   messages: Message[],
@@ -33,7 +42,7 @@ export async function sendMessage(
   const client = new GoogleGenerativeAI(apiKey)
 
   const model = client.getGenerativeModel({
-    model: 'gemini-2.0-flash',
+    model: DEFAULT_MODEL,
     systemInstruction: systemPrompt
   })
 
@@ -43,8 +52,17 @@ export async function sendMessage(
   }))
   const last = messages[messages.length - 1]
 
-  const chat = model.startChat({history})
-  const result = await chat.sendMessage(last.content)
+  try {
+    const chat = model.startChat({history})
+    const result = await chat.sendMessage(last.content)
 
-  return result.response.text()
+    return result.response.text()
+  } catch (error) {
+    const {status, message} = error as {status?: number; message?: string}
+
+    // A retired or misspelled model answers 404.
+    if (status === 404) throw modelRefused(message ?? 'HTTP 404')
+
+    throw error
+  }
 }
