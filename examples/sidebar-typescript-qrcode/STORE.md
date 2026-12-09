@@ -12,9 +12,13 @@ Apple's App Privacy and age rating) stay by hand and are listed under each
 store below. The HTML comments carry each field's format and limits, and the
 readers ignore them.
 
-Last updated: 2026-10-24
+Last updated: 2026-12-06
 
 ## Listing
+
+<!-- An extension that ships more than one _locales folder adds one
+section per extra language, headed "## Listing (pt-BR)" with that folder's
+language code and holding the same Name, Summary and Description lines. -->
 
 - Name: QR Code Sidebar Example
   <!-- The store title, 100 characters at most on every store. -->
@@ -31,10 +35,11 @@ Last updated: 2026-10-24
   user sees and gains, not how the code works. Keep every paragraph indented
   like this one so the readers take them as one field.
 
-- Category: TODO one per store, for example Productivity (Chrome Web Store,
-  Firefox Add-ons, Edge Add-ons), Utilities (App Store)
+- Category: TODO one per store, for example Tools (Chrome Web Store), Other
+  (Firefox Add-ons), Productivity (Edge Add-ons), Utilities (App Store)
   <!-- One category per store, the store names in parentheses stay out of
-  the value. One of them must be an App Store category (Productivity or
+  the value. Chrome takes a category, never a group heading: Tools, not
+  Productivity. One of them must be an App Store category (Productivity or
   Utilities): Apple refuses an upload without a primary category. -->
 - Language: en
 - License: MIT
@@ -60,12 +65,22 @@ Last updated: 2026-10-24
   once any data is handled)
   <!-- The only place this URL lives. The readers take the first http or
   https address on this line, so leave no sample address here. -->
-- Data collected: none
-  <!-- Every kind of data the extension collects, stores or sends, or none.
-  Chrome, Edge and Apple each ask it again on their dashboards. -->
-- Firefox data collection: TODO add
-  browser_specific_settings.gecko.data_collection_permissions to the
-  manifest
+- Data collected: TODO (owner). Declare what the extension collects.
+  - Code facts, from the template's own source and not its npm packages:
+    Found fetch (src/sidebar/decode.ts). Not found: XMLHttpRequest,
+    WebSocket, sendBeacon, EventSource, storage.local, storage.sync,
+    storage.session.
+  <!-- Every kind of data the extension collects, stores or sends, as its
+  owner declares it. Chrome, Edge and Apple each ask it again on their
+  dashboards. -->
+- Firefox data collection: TODO (owner). Declare
+  browser_specific_settings.gecko.data_collection_permissions before
+  submitting to addons.mozilla.org, see
+  https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/
+  - Code facts, from the template's own source and not its npm packages:
+    Found fetch (src/sidebar/decode.ts). Not found: XMLHttpRequest,
+    WebSocket, sendBeacon, EventSource, storage.local, storage.sync,
+    storage.session.
   <!-- Mirrors browser_specific_settings.gecko.data_collection_permissions
   in the manifest. AMO reads the manifest, so the two must agree. -->
 
@@ -77,8 +92,8 @@ Per store answer sheets, filled from the two lines above:
   declaration, and AMO reads it from the package.
 - Edge Add-ons: the nine data categories and the three certifications on the
   Privacy page, typed once on Partner Center.
-- App Store: App Privacy, "Data Not Collected" when the line above says
-  none, answered by hand in App Store Connect.
+- App Store: App Privacy, answered by hand in App Store Connect from the
+  Data collected line above.
 
 ## Chrome Web Store
 
@@ -104,8 +119,10 @@ the extension to work" fails review on every store. -->
 - Content script match <all_urls>: The content script runs on the page the
   user is viewing to collect its images for the sidebar to decode.
 
-Remote code: none. Every script ships inside the package, which is the
-answer to the remote code question on Chrome and Edge.
+Remote code: TODO (owner). Answer the remote code question on Chrome and
+Edge. Code facts, from the template's own source and not its npm packages:
+Not found: remote script tag, remote import, importScripts, eval,
+inspectedWindow.eval, new Function.
 
 ### Test instructions
 
@@ -194,16 +211,18 @@ second version on.
 
 ### Age rating
 
-Apple's questionnaire is answered in full on every push. None applies unless
-a line below says otherwise.
+Apple's questionnaire, answered by the owner. It asks about the content, so
+the code holds no answer. An extension.dev push sends Apple's none value for
+every question left open here, so check the age rating in App Store Connect
+before sending the app to review.
 
 - Violence, mature or suggestive themes, profanity, horror, medical or drug
-  references, gambling, contests: none
-- Parental controls, age assurance: none
-- Unrestricted web access: none
-- User generated content, social media, messaging: none
-- Advertising: none
-- Loot boxes or similar in-app purchases: none
+  references, gambling, contests: TODO (owner)
+- Parental controls, age assurance: TODO (owner)
+- Unrestricted web access: TODO (owner)
+- User generated content, social media, messaging: TODO (owner)
+- Advertising: TODO (owner)
+- Loot boxes or similar in-app purchases: TODO (owner)
 
 App Privacy, and today the age rating and the availability in all 175
 territories as well, are confirmed by hand in App Store Connect. Run the

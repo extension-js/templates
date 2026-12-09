@@ -70,7 +70,7 @@ if (!isFirefoxLike && !isSafariLike) {
   chrome.sidePanel?.setPanelBehavior({openPanelOnActionClick: true})
 }
 
-function queryTabs(query: chrome.tabs.QueryInfo) {
+function queryTabs(query: Parameters<typeof chrome.tabs.query>[0]) {
   return callbackResult<chrome.tabs.Tab[]>((done) => {
     chrome.tabs.query(query, done)
   })
