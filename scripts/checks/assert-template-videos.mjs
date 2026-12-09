@@ -18,7 +18,8 @@ const AWAITING_FIRST_SHOOT = new Set([
   'devtools-typescript-sqlite',
   'newtab-preact-router',
   'newtab-svelte-router',
-  'newtab-vue-router'
+  'newtab-vue-router',
+  'sidebar-typescript-qrcode'
 ])
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/
@@ -78,9 +79,9 @@ const duplicates = []
 const bySeenId = new Map()
 
 for (const [slug, id] of seen) {
-  if (bySeenId.has(id))
-    {duplicates.push(`${slug} and ${bySeenId.get(id)}: ${id}`)}
-  else bySeenId.set(id, slug)
+  if (bySeenId.has(id)) {
+    duplicates.push(`${slug} and ${bySeenId.get(id)}: ${id}`)
+  } else bySeenId.set(id, slug)
 }
 
 const awaiting = [...AWAITING_FIRST_SHOOT].filter((s) => slugs.includes(s))

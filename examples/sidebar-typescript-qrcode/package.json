@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "sidebar-typescript-qrcode",
+  "description": "Reads the QR codes on the page you are looking at and lists what each one says.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "zxing-wasm": "3.1.4"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.287",
+    "typescript": "7.0.2"
+  }
+}
