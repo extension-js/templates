@@ -108,6 +108,36 @@ async function waitForExtensionReady(
   }
 }
 
+// A stand-in for example.com, with the page rules the specs were written
+// against: a light gray body, and a div rule that fades an unhardened host.
+const EXAMPLE_PAGE = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Example Domain</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        background-color: #eee;
+        width: 60vw;
+        margin: 15vh auto;
+        font-family: system-ui, sans-serif;
+      }
+      div {
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>Example Domain</h1>
+      <p>This domain is for use in documentation examples.</p>
+      <p><a href="https://iana.org/domains/example">Learn more</a></p>
+    </div>
+  </body>
+</html>
+`
+
 const CLOSE_TIMEOUT_MS = 10_000
 const LAUNCH_TIMEOUT_MS = 20_000
 
@@ -238,6 +268,18 @@ export const extensionFixtures = (
 
         // Store userDataDir for this context instance
         userDataDirMap.set(context, userDataDir)
+
+        // example.com at times answers a CI runner with a bot check whose
+        // CSP blocks the styles a content script adds, so specs get a copy.
+        await context.route('https://example.com/**', (route) =>
+          route.request().resourceType() === 'document'
+            ? route.fulfill({
+                status: 200,
+                contentType: 'text/html',
+                body: EXAMPLE_PAGE
+              })
+            : route.fulfill({status: 404, body: ''})
+        )
 
         // Wait for extension to load by checking for service worker registration
         // Use event-based waiting instead of hardcoded delays
