@@ -525,6 +525,20 @@ const OVERRIDES = {
       'the extension, so a scan does not download a codec. Choose Rescan ' +
       'after the page changes.'
   },
+  'action-typescript-pdf': {
+    title: 'PDF Links Popup',
+    whatYoullSee:
+      'A toolbar popup listing each PDF linked from the page, and a thumbnail of the first page of the one you pick.',
+    howItWorks:
+      'The manifest registers a toolbar popup (`chromium:action` / `firefox:browser_action`) ' +
+      'that loads a TypeScript page bundled from `src/action/`. A content script on the page ' +
+      'collects its PDF links and hands them to the popup when the popup asks. The popup ' +
+      'draws the first page of the link you pick.',
+    extra:
+      'Draws the page with [pdfjs-dist](https://www.npmjs.com/package/pdfjs-dist). ' +
+      'The library and its worker ship inside the extension, so opening a thumbnail ' +
+      'does not fetch code from a CDN. Choose Refresh after the page changes.'
+  },
   'ai-claude': {
     title: 'AI Sidebar (Claude / Anthropic) Example',
     extra:

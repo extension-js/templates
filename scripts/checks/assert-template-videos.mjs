@@ -19,7 +19,8 @@ const AWAITING_FIRST_SHOOT = new Set([
   'newtab-preact-router',
   'newtab-svelte-router',
   'newtab-vue-router',
-  'sidebar-typescript-qrcode'
+  'sidebar-typescript-qrcode',
+  'action-typescript-pdf'
 ])
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/
