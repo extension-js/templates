@@ -258,6 +258,29 @@ npx extension@latest create my-extension --template javascript
 </details>
 
 <details>
+  <summary><img src="./examples/newtab-typescript-sqlite/src/images/icon.png" alt="newtab-typescript-sqlite example icon" width="22" /> SQLite Notes New Tab</summary>
+
+> Replaces your new tab page with a notes list stored in SQLite and saved in extension storage.
+
+  <table>
+    <tr>
+      <td>Repository</td>
+      <td align="right"><a href="https://github.com/extension-js/templates/blob/main/examples/newtab-typescript-sqlite/README.md">examples/newtab-typescript-sqlite</a></td>
+      <td rowspan="5"><img src="./examples/newtab-typescript-sqlite/screenshot.png" alt="newtab-typescript-sqlite screenshot" width="360" /></td>
+    </tr>
+    <tr><td>Version</td><td align="right">1.0.0</td></tr>
+    <tr><td>Context</td><td align="right">New Tab, Background</td></tr>
+    <tr><td>JavaScript framework</td><td align="right">TypeScript</td></tr>
+    <tr><td>CSS</td><td align="right">CSS</td></tr>
+    <tr>
+      <td>Background included</td>
+      <td align="right">Yes</td>
+      <td align="center"><a href="https://github.com/extension-js/templates/tree/main/examples/newtab-typescript-sqlite">Start with this template &#8599;</a></td>
+    </tr>
+  </table>
+</details>
+
+<details>
   <summary><img src="./examples/sidebar-typescript-qrcode/src/images/icon-128.png" alt="sidebar-typescript-qrcode example icon" width="22" /> QR Code Sidebar Example</summary>
 
 > Reads the QR codes on the page you are looking at and lists what each one says.

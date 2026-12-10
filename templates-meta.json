@@ -3535,6 +3535,62 @@
       "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/newtab-typescript"
     },
     {
+      "slug": "newtab-typescript-sqlite",
+      "name": "newtab-typescript-sqlite",
+      "title": "SQLite Notes New Tab",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "description": "Replaces your new tab page with a notes list stored in SQLite and saved in extension storage.",
+      "uiContext": ["newtab", "background"],
+      "surfaces": ["newtab", "background"],
+      "entrypoints": ["newtab/index.html", "background.js"],
+      "uiFramework": "",
+      "css": "css",
+      "configFiles": ["tsconfig.json", "extension.config.js"],
+      "hasBackground": true,
+      "hasEnv": false,
+      "setup": {
+        "packageManager": "pnpm",
+        "scripts": {},
+        "env": {
+          "hasEnvExample": false,
+          "hasEnv": false
+        }
+      },
+      "permissions": ["storage"],
+      "host_permissions": [],
+      "optional_permissions": [],
+      "featured": false,
+      "tags": ["sqlite", "wasm", "new-tab", "typescript", "storage"],
+      "difficulty": "beginner",
+      "timeToFirstSuccessMinutes": 2,
+      "firstSteps": [
+        "Run npm install, then npm run dev",
+        "Open a new tab",
+        "Add a note, reload the tab, and confirm it is still there"
+      ],
+      "useCases": [
+        "Keep a notes list in a new tab",
+        "Query SQLite from an extension page with sql.js",
+        "Persist a SQLite database in extension storage"
+      ],
+      "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "files": [
+        "examples/newtab-typescript-sqlite/extension.config.js",
+        "examples/newtab-typescript-sqlite/src/background.js",
+        "examples/newtab-typescript-sqlite/src/images/icon.png",
+        "examples/newtab-typescript-sqlite/src/manifest.json",
+        "examples/newtab-typescript-sqlite/src/newtab/index.html",
+        "examples/newtab-typescript-sqlite/src/newtab/scripts.ts",
+        "examples/newtab-typescript-sqlite/src/newtab/sql-js.d.ts",
+        "examples/newtab-typescript-sqlite/src/newtab/styles.css"
+      ],
+      "browsers": ["chrome", "edge", "firefox"],
+      "screenshot": "examples/newtab-typescript-sqlite/screenshot.png",
+      "icon": "examples/newtab-typescript-sqlite/src/images/icon.png",
+      "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/newtab-typescript-sqlite"
+    },
+    {
       "slug": "newtab-vue",
       "name": "newtab-vue",
       "title": "New Tab Vue",

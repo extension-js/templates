@@ -1,0 +1,17 @@
+{
+  "title": "SQLite Notes New Tab",
+  "tags": ["sqlite", "wasm", "new-tab", "typescript", "storage"],
+  "difficulty": "beginner",
+  "timeToFirstSuccessMinutes": 2,
+  "firstSteps": [
+    "Run npm install, then npm run dev",
+    "Open a new tab",
+    "Add a note, reload the tab, and confirm it is still there"
+  ],
+  "useCases": [
+    "Keep a notes list in a new tab",
+    "Query SQLite from an extension page with sql.js",
+    "Persist a SQLite database in extension storage"
+  ],
+  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript"
+}

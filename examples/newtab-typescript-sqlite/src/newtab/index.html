@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQLite Notes</title>
+    <link rel="stylesheet" href="./styles.css" media="screen" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="hero">
+        <img class="logo" src="../images/icon.png" alt="" />
+        <div>
+          <h1>SQLite Notes</h1>
+          <p>
+            A notes list kept in
+            <a
+              href="https://www.npmjs.com/package/sql.js"
+              target="_blank"
+              rel="noopener noreferrer"
+              >sql.js</a
+            >. The database is saved in extension storage, so the notes are
+            still here after a reload.
+          </p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <form id="noteForm" class="composer">
+          <label class="composer__field" for="noteInput">Note</label>
+          <input
+            id="noteInput"
+            name="body"
+            type="text"
+            maxlength="500"
+            placeholder="Write a note…"
+            autocomplete="off"
+          />
+          <button id="addButton" type="submit">Add note</button>
+        </form>
+        <div class="status" aria-live="polite">
+          <div class="status__label" id="statusText">Loading SQLite…</div>
+          <div class="status__meta" id="statusMeta">
+            Preparing the bundled database
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Notes</h2>
+        <ul id="noteList" class="notes"></ul>
+      </section>
+    </main>
+  </body>
+  <script src="./scripts.ts"></script>
+</html>

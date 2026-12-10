@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "newtab-typescript-sqlite",
+  "description": "Replaces your new tab page with a notes list stored in SQLite and saved in extension storage.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "sql.js": "1.14.2"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
