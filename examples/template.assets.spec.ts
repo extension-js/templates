@@ -725,9 +725,12 @@ for (const tmpl of HTML_TEMPLATES) {
 
       const iconUrl = `chrome-extension://${extensionId}/${normalize(iconPath!)}`
       const resp = await page.goto(iconUrl, {timeout: 10000})
-      test
-        .expect(resp?.status(), `${tmpl.name}: icon returned non-200`)
-        .toBe(200)
+      // A routed context answers no response for an extension URL, so the
+      // status is read by a fetch from the icon's own origin.
+      const status = resp
+        ? resp.status()
+        : await page.evaluate(async (url) => (await fetch(url)).status, iconUrl)
+      test.expect(status, `${tmpl.name}: icon returned non-200`).toBe(200)
     })
   })
 }
