@@ -421,6 +421,16 @@ const OVERRIDES = {
       '`chrome.storage.local`, so the notes are still there after the new tab ' +
       'reloads. The WebAssembly binary is bundled into the extension.'
   },
+  'newtab-typescript-webp': {
+    title: 'WebP Converter New Tab',
+    whatYoullSee:
+      'A new tab page where you drop a PNG or JPEG, see its size before and after, and save the WebP.',
+    extra:
+      'Encodes a PNG or JPEG with [@jsquash/webp](https://www.npmjs.com/package/@jsquash/webp) ' +
+      '(libwebp compiled to WebAssembly) inside a Web Worker, so the new tab stays responsive. ' +
+      'The page shows the size before and after and lets you save the WebP. The codec is ' +
+      'bundled into the extension.'
+  },
   init: {
     title: 'Starter Extension (init)',
     extra:

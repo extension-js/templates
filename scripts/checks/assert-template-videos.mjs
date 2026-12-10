@@ -21,7 +21,8 @@ const AWAITING_FIRST_SHOOT = new Set([
   'newtab-vue-router',
   'sidebar-typescript-qrcode',
   'action-typescript-pdf',
-  'newtab-typescript-sqlite'
+  'newtab-typescript-sqlite',
+  'newtab-typescript-webp'
 ])
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/

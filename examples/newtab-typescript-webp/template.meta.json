@@ -1,0 +1,17 @@
+{
+  "title": "WebP Converter New Tab",
+  "tags": ["webp", "wasm", "new-tab", "typescript", "worker"],
+  "difficulty": "beginner",
+  "timeToFirstSuccessMinutes": 2,
+  "firstSteps": [
+    "Run npm install, then npm run dev",
+    "Open a new tab",
+    "Drop a PNG or JPEG and save the WebP"
+  ],
+  "useCases": [
+    "Turn a PNG or JPEG into WebP from a new tab",
+    "Encode an image in a Web Worker so the page stays responsive",
+    "Ship the libwebp codec inside the extension"
+  ],
+  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript"
+}
