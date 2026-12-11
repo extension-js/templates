@@ -90,6 +90,7 @@ function startDev(exampleDir: string): DevServer {
 interface ReadyContract {
   status?: string
   pid?: number
+  browserPid?: number
   cdpPort?: number
   extensionId?: string
   startedAt?: string
@@ -230,6 +231,39 @@ async function stopDev(server: DevServer) {
   }
 }
 
+// A session an earlier attempt left running holds the project, and every
+// retry then ends on E_SESSION_EXISTS. The record names both processes.
+async function endLeftoverSession(dir: string) {
+  const ready = readReadyContract(dir, 'chromium')
+  const pids = [ready?.pid, ready?.browserPid].filter(
+    (pid): pid is number => typeof pid === 'number' && pid > 0
+  )
+
+  const alive = (pid: number) => {
+    try {
+      process.kill(pid, 0)
+
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  for (const signal of ['SIGTERM', 'SIGKILL'] as const) {
+    for (const pid of pids.filter(alive)) {
+      try {
+        process.kill(pid, signal)
+      } catch {
+        // already gone
+      }
+    }
+
+    for (let waited = 0; waited < 5000 && pids.some(alive); waited += 100) {
+      await new Promise((resolve) => setTimeout(resolve, 100))
+    }
+  }
+}
+
 function cleanDevRoots(dir: string) {
   for (const root of DEV_ROOTS) {
     for (const ch of DEV_CHANNELS) {
@@ -350,6 +384,10 @@ async function readStyleProbe(page: Page, prop: string): Promise<string> {
 
 // tests
 
+// The page lives in the browser the CLI launched, whose context is not
+// Playwright's to trace: a second start there fails the row at once.
+baseTest.use({trace: 'off'})
+
 baseTest.describe(
   'content reload on launched Chromium (connectOverCDP)',
   () => {
@@ -364,6 +402,7 @@ baseTest.describe(
 
     baseTest.beforeAll(async ({}, testInfo) => {
       testInfo.setTimeout(180000)
+      await endLeftoverSession(contentExampleDir)
       cleanDevRoots(contentExampleDir)
       server = startDev(contentExampleDir)
       const cdpPort = await waitForCdpReady(server, contentExampleDir, 90000)
