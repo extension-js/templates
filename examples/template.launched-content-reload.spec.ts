@@ -238,6 +238,7 @@ async function endLeftoverSession(dir: string) {
   const pids = [ready?.pid, ready?.browserPid].filter(
     (pid): pid is number => typeof pid === 'number' && pid > 0
   )
+
   const alive = (pid: number) => {
     try {
       process.kill(pid, 0)
@@ -383,13 +384,14 @@ async function readStyleProbe(page: Page, prop: string): Promise<string> {
 
 // tests
 
+// The page lives in the browser the CLI launched, whose context is not
+// Playwright's to trace: a second start there fails the row at once.
+baseTest.use({trace: 'off'})
+
 baseTest.describe(
   'content reload on launched Chromium (connectOverCDP)',
   () => {
     baseTest.describe.configure({mode: 'serial', timeout: 180000})
-    // The page lives in the browser the CLI launched, whose context is not
-    // Playwright's to trace: a second start there fails the row at once.
-    baseTest.use({trace: 'off'})
 
     const ORIGINAL = guardSource(scriptPath)
     const STYLE_ORIGINAL = guardSource(stylePath)
