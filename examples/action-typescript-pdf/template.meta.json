@@ -1,0 +1,17 @@
+{
+  "title": "PDF Links Popup",
+  "tags": ["action", "popup", "pdf", "typescript", "content-scripts"],
+  "difficulty": "beginner",
+  "timeToFirstSuccessMinutes": 2,
+  "firstSteps": [
+    "Run npm install, then npm run dev",
+    "Click the toolbar icon to open the popup",
+    "Visit a page that links to a PDF and pick one"
+  ],
+  "useCases": [
+    "See which PDFs a page links to without leaving it",
+    "Preview the first page before you open the file",
+    "Refresh the list after the page changes"
+  ],
+  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript"
+}

@@ -235,6 +235,29 @@ npx extension@latest create my-extension --template javascript
 </details>
 
 <details>
+  <summary><img src="./examples/action-typescript-pdf/src/images/icon-128.png" alt="action-typescript-pdf example icon" width="22" /> PDF Links Popup</summary>
+
+> Lists the PDF links on the page you are looking at and shows a thumbnail of the first page.
+
+  <table>
+    <tr>
+      <td>Repository</td>
+      <td align="right"><a href="https://github.com/extension-js/templates/blob/main/examples/action-typescript-pdf/README.md">examples/action-typescript-pdf</a></td>
+      <td rowspan="5"><img src="./examples/action-typescript-pdf/screenshot.png" alt="action-typescript-pdf screenshot" width="360" /></td>
+    </tr>
+    <tr><td>Version</td><td align="right">1.0.0</td></tr>
+    <tr><td>Context</td><td align="right">Content Script, Action</td></tr>
+    <tr><td>JavaScript framework</td><td align="right">TypeScript</td></tr>
+    <tr><td>CSS</td><td align="right">CSS</td></tr>
+    <tr>
+      <td>Background included</td>
+      <td align="right">No</td>
+      <td align="center"><a href="https://github.com/extension-js/templates/tree/main/examples/action-typescript-pdf">Start with this template &#8599;</a></td>
+    </tr>
+  </table>
+</details>
+
+<details>
   <summary><img src="./examples/sidebar-typescript-qrcode/src/images/icon-128.png" alt="sidebar-typescript-qrcode example icon" width="22" /> QR Code Sidebar Example</summary>
 
 > Reads the QR codes on the page you are looking at and lists what each one says.

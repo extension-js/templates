@@ -313,6 +313,69 @@
       "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/action-svelte"
     },
     {
+      "slug": "action-typescript-pdf",
+      "name": "action-typescript-pdf",
+      "title": "PDF Links Popup",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "description": "Lists the PDF links on the page you are looking at and shows a thumbnail of the first page.",
+      "uiContext": ["content", "action"],
+      "surfaces": ["content", "action"],
+      "entrypoints": ["./action/index.html", "content/scripts.ts"],
+      "uiFramework": "",
+      "css": "css",
+      "configFiles": ["tsconfig.json", "extension.config.js"],
+      "hasBackground": false,
+      "hasEnv": false,
+      "setup": {
+        "packageManager": "pnpm",
+        "scripts": {},
+        "env": {
+          "hasEnvExample": false,
+          "hasEnv": false
+        }
+      },
+      "permissions": ["tabs"],
+      "host_permissions": ["<all_urls>"],
+      "optional_permissions": [],
+      "featured": false,
+      "tags": ["action", "popup", "pdf", "typescript", "content-scripts"],
+      "difficulty": "beginner",
+      "timeToFirstSuccessMinutes": 2,
+      "firstSteps": [
+        "Run npm install, then npm run dev",
+        "Click the toolbar icon to open the popup",
+        "Visit a page that links to a PDF and pick one"
+      ],
+      "useCases": [
+        "See which PDFs a page links to without leaving it",
+        "Preview the first page before you open the file",
+        "Refresh the list after the page changes"
+      ],
+      "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "files": [
+        "examples/action-typescript-pdf/extension.config.js",
+        "examples/action-typescript-pdf/src/action/index.html",
+        "examples/action-typescript-pdf/src/action/render-pdf.ts",
+        "examples/action-typescript-pdf/src/action/scripts.ts",
+        "examples/action-typescript-pdf/src/action/styles.css",
+        "examples/action-typescript-pdf/src/chrome-call.ts",
+        "examples/action-typescript-pdf/src/content/scripts.ts",
+        "examples/action-typescript-pdf/src/images/icon-128.png",
+        "examples/action-typescript-pdf/src/images/icon-16.png",
+        "examples/action-typescript-pdf/src/images/icon-32.png",
+        "examples/action-typescript-pdf/src/images/icon-48.png",
+        "examples/action-typescript-pdf/src/images/icon-64.png",
+        "examples/action-typescript-pdf/src/images/icon.png",
+        "examples/action-typescript-pdf/src/manifest.json",
+        "examples/action-typescript-pdf/src/types.ts"
+      ],
+      "browsers": ["chrome", "edge", "firefox"],
+      "screenshot": "examples/action-typescript-pdf/screenshot.png",
+      "icon": "examples/action-typescript-pdf/src/images/icon.png",
+      "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/action-typescript-pdf"
+    },
+    {
       "slug": "action-vue",
       "name": "action-vue",
       "title": "Vue Action (Popup)",

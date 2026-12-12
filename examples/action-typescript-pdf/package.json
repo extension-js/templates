@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "action-typescript-pdf",
+  "description": "Lists the PDF links on the page you are looking at and shows a thumbnail of the first page.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "6.4.299"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.287",
+    "typescript": "7.0.2"
+  }
+}
