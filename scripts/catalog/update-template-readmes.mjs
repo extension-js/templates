@@ -411,6 +411,16 @@ const OVERRIDES = {
       '(SQLite compiled to WebAssembly). The WebAssembly binary is bundled into the extension, ' +
       'so opening the panel does not fetch it from a CDN.'
   },
+  'newtab-typescript-sqlite': {
+    title: 'SQLite Notes New Tab',
+    whatYoullSee:
+      'A new tab page with a box to add a note and the list of notes you have saved.',
+    extra:
+      'Keeps a notes list in [sql.js](https://www.npmjs.com/package/sql.js) ' +
+      '(SQLite compiled to WebAssembly). Each change is written back to ' +
+      '`chrome.storage.local`, so the notes are still there after the new tab ' +
+      'reloads. The WebAssembly binary is bundled into the extension.'
+  },
   init: {
     title: 'Starter Extension (init)',
     extra:

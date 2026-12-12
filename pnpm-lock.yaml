@@ -773,6 +773,16 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  examples/newtab-typescript-sqlite:
+    dependencies:
+      sql.js:
+        specifier: 1.14.2
+        version: 1.14.2
+    devDependencies:
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
   examples/newtab-vue:
     dependencies:
       vue:
