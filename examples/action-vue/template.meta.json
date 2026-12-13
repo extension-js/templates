@@ -14,6 +14,7 @@
     "Starting point for Vue extensions with a popup"
   ],
   "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/vue",
+  "video": "Y-XoVyPZqBA",
   "store": {
     "summary": "Adds a toolbar popup to the browser with a simple Vue page.",
     "versionHistory": [

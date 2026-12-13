@@ -11,17 +11,7 @@ const EXEMPT = new Set([
 ])
 
 const AWAITING_FIRST_SHOOT = new Set([
-  'action-preact',
-  'action-react',
-  'action-svelte',
-  'action-vue',
-  'devtools-typescript-sqlite',
-  'newtab-preact-router',
-  'newtab-svelte-router',
-  'newtab-vue-router',
   'sidebar-typescript-qrcode',
-  'action-typescript-pdf',
-  'newtab-typescript-sqlite',
   'newtab-typescript-webp'
 ])
 

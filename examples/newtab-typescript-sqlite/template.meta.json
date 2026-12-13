@@ -13,5 +13,6 @@
     "Query SQLite from an extension page with sql.js",
     "Persist a SQLite database in extension storage"
   ],
-  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript"
+  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+  "video": "iNMsoYpQUgo"
 }
