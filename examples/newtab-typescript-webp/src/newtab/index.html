@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebP Converter</title>
+    <link rel="stylesheet" href="./styles.css" media="screen" />
+  </head>
+  <body>
+    <main class="layout">
+      <header class="hero">
+        <img class="logo" src="../images/icon.png" alt="" />
+        <div>
+          <h1>WebP Converter</h1>
+          <p>
+            Drop a PNG or JPEG and save a WebP. Encoding runs in a Web Worker
+            through
+            <a
+              href="https://www.npmjs.com/package/@jsquash/webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@jsquash/webp</a
+            >, so this page stays responsive.
+          </p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <label id="dropzone" class="drop">
+          <input
+            id="fileInput"
+            type="file"
+            accept="image/png,image/jpeg,.png,.jpg,.jpeg"
+          />
+          <span class="drop__title">Drop a PNG or JPEG</span>
+          <span class="drop__hint">or click to choose a file</span>
+        </label>
+        <div class="status" aria-live="polite">
+          <div class="status__label" id="statusText">Waiting for an image</div>
+          <div class="status__meta" id="statusMeta">
+            PNG and JPEG in, WebP out
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Result</h2>
+        <dl class="sizes">
+          <div>
+            <dt>Before</dt>
+            <dd id="sizeBefore" data-bytes="">—</dd>
+          </div>
+          <div>
+            <dt>After</dt>
+            <dd id="sizeAfter" data-bytes="">—</dd>
+          </div>
+        </dl>
+        <img id="preview" class="preview" alt="Encoded WebP preview" hidden />
+        <div class="actions">
+          <button id="saveButton" type="button" disabled>Save WebP</button>
+        </div>
+      </section>
+    </main>
+  </body>
+  <script src="./scripts.ts"></script>
+</html>

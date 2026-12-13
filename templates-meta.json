@@ -3591,6 +3591,63 @@
       "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/newtab-typescript-sqlite"
     },
     {
+      "slug": "newtab-typescript-webp",
+      "name": "newtab-typescript-webp",
+      "title": "WebP Converter New Tab",
+      "version": "1.0.0",
+      "manifest_version": 3,
+      "description": "Replaces your new tab page with a converter that turns a PNG or JPEG into WebP.",
+      "uiContext": ["newtab", "background"],
+      "surfaces": ["newtab", "background"],
+      "entrypoints": ["newtab/index.html", "background.js"],
+      "uiFramework": "",
+      "css": "css",
+      "configFiles": ["tsconfig.json", "extension.config.js"],
+      "hasBackground": true,
+      "hasEnv": false,
+      "setup": {
+        "packageManager": "pnpm",
+        "scripts": {},
+        "env": {
+          "hasEnvExample": false,
+          "hasEnv": false
+        }
+      },
+      "permissions": [],
+      "host_permissions": [],
+      "optional_permissions": [],
+      "featured": false,
+      "tags": ["webp", "wasm", "new-tab", "typescript", "worker"],
+      "difficulty": "beginner",
+      "timeToFirstSuccessMinutes": 2,
+      "firstSteps": [
+        "Run npm install, then npm run dev",
+        "Open a new tab",
+        "Drop a PNG or JPEG and save the WebP"
+      ],
+      "useCases": [
+        "Turn a PNG or JPEG into WebP from a new tab",
+        "Encode an image in a Web Worker so the page stays responsive",
+        "Ship the libwebp codec inside the extension"
+      ],
+      "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "files": [
+        "examples/newtab-typescript-webp/extension.config.js",
+        "examples/newtab-typescript-webp/src/background.js",
+        "examples/newtab-typescript-webp/src/images/icon.png",
+        "examples/newtab-typescript-webp/src/manifest.json",
+        "examples/newtab-typescript-webp/src/newtab/encode.worker.ts",
+        "examples/newtab-typescript-webp/src/newtab/index.html",
+        "examples/newtab-typescript-webp/src/newtab/scripts.ts",
+        "examples/newtab-typescript-webp/src/newtab/styles.css",
+        "examples/newtab-typescript-webp/src/strip-webp-glue.cjs"
+      ],
+      "browsers": ["chrome", "edge", "firefox"],
+      "screenshot": "examples/newtab-typescript-webp/screenshot.png",
+      "icon": "examples/newtab-typescript-webp/src/images/icon.png",
+      "repositoryUrl": "https://github.com/extension-js/templates/tree/main/examples/newtab-typescript-webp"
+    },
+    {
       "slug": "newtab-vue",
       "name": "newtab-vue",
       "title": "New Tab Vue",

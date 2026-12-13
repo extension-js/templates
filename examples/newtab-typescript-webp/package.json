@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "newtab-typescript-webp",
+  "description": "Replaces your new tab page with a converter that turns a PNG or JPEG into WebP.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@jsquash/webp": "1.5.0",
+    "wasm-feature-detect": "1.9.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
