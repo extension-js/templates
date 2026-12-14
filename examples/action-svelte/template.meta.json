@@ -14,6 +14,7 @@
     "Starting point for Svelte extensions with a popup"
   ],
   "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/svelte",
+  "video": "_amLpW6UDeg",
   "store": {
     "summary": "Adds a toolbar popup to the browser with a simple Svelte page.",
     "versionHistory": [
