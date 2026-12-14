@@ -13,5 +13,6 @@
     "Encode an image in a Web Worker so the page stays responsive",
     "Ship the libwebp codec inside the extension"
   ],
-  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript"
+  "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+  "video": "bTp6SInvQ_s"
 }

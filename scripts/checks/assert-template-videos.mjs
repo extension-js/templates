@@ -10,10 +10,7 @@ const EXEMPT = new Set([
   'newtab-browser-flags'
 ])
 
-const AWAITING_FIRST_SHOOT = new Set([
-  'sidebar-typescript-qrcode',
-  'newtab-typescript-webp'
-])
+const AWAITING_FIRST_SHOOT = new Set(['sidebar-typescript-qrcode'])
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/
 
