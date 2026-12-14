@@ -3,7 +3,7 @@
   "sourceRepo": "extension-js/templates",
   "generatorVersion": "2",
   "commit": "main",
-  "generatedAt": "2026-12-12T16:11:59.272Z",
+  "generatedAt": "2026-12-14T10:51:33.809Z",
   "templates": [
     {
       "slug": "action",
@@ -170,6 +170,7 @@
         "Starting point for Preact extensions with a popup"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/preact",
+      "video": "tYguwi39miA",
       "files": [
         "examples/action-preact/extension.config.js",
         "examples/action-preact/src/action/ActionApp.tsx",
@@ -231,6 +232,7 @@
         "Starting point for React extensions with a popup"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/react",
+      "video": "8uQ03nzkRcI",
       "files": [
         "examples/action-react/extension.config.js",
         "examples/action-react/src/action/ActionApp.tsx",
@@ -292,6 +294,7 @@
         "Starting point for Svelte extensions with a popup"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/svelte",
+      "video": "_amLpW6UDeg",
       "files": [
         "examples/action-svelte/extension.config.js",
         "examples/action-svelte/src/action/ActionApp.svelte",
@@ -353,6 +356,7 @@
         "Refresh the list after the page changes"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "video": "472Kpzgnoco",
       "files": [
         "examples/action-typescript-pdf/extension.config.js",
         "examples/action-typescript-pdf/src/action/index.html",
@@ -417,6 +421,7 @@
         "Starting point for Vue extensions with a popup"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/vue",
+      "video": "Y-XoVyPZqBA",
       "files": [
         "examples/action-vue/extension.config.js",
         "examples/action-vue/src/action/ActionApp.vue",
@@ -2328,6 +2333,7 @@
         "Ship sql.js inside an extension without a CDN"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "video": "XMmC4HSgX6k",
       "files": [
         "examples/devtools-typescript-sqlite/extension.config.js",
         "examples/devtools-typescript-sqlite/src/devtools/index.html",
@@ -3141,6 +3147,7 @@
         "Reference for routing with no server under MV3"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/preact",
+      "video": "T72Pn1a0ao4",
       "files": [
         "examples/newtab-preact-router/extension.config.js",
         "examples/newtab-preact-router/src/background.ts",
@@ -3449,6 +3456,7 @@
         "Reference for routing with no server under MV3"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/svelte",
+      "video": "74AGvDiC1Uc",
       "files": [
         "examples/newtab-svelte-router/extension.config.js",
         "examples/newtab-svelte-router/src/background.js",
@@ -3575,6 +3583,7 @@
         "Persist a SQLite database in extension storage"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "video": "iNMsoYpQUgo",
       "files": [
         "examples/newtab-typescript-sqlite/extension.config.js",
         "examples/newtab-typescript-sqlite/src/background.js",
@@ -3631,6 +3640,7 @@
         "Ship the libwebp codec inside the extension"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/typescript",
+      "video": "bTp6SInvQ_s",
       "files": [
         "examples/newtab-typescript-webp/extension.config.js",
         "examples/newtab-typescript-webp/src/background.js",
@@ -3751,6 +3761,7 @@
         "Reference for hash history routing with no server"
       ],
       "docsUrl": "https://extension.js.org/docs/languages-and-frameworks/vue",
+      "video": "VvekmqDBmw4",
       "files": [
         "examples/newtab-vue-router/extension.config.js",
         "examples/newtab-vue-router/src/background.js",
