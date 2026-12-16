@@ -8,7 +8,7 @@
       "id": "ai-claude@extension.js"
     }
   },
-  "name": "Claude (Anthropic) Sidebar",
+  "name": "Claude AI Sidebar",
   "author": "Cezar Augusto",
   "description": "Adds a sidebar panel where you can chat with Claude about the page you are viewing.",
   "icons": {
@@ -26,7 +26,7 @@
       "64": "images/icon-64.png",
       "128": "images/icon-128.png"
     },
-    "default_title": "Open Claude Sidebar"
+    "default_title": "Open Claude AI Sidebar"
   },
   "firefox:browser_action": {
     "default_icon": {
@@ -36,15 +36,15 @@
       "64": "images/icon-64.png",
       "128": "images/icon-128.png"
     },
-    "default_title": "Open Claude Sidebar"
+    "default_title": "Open Claude AI Sidebar"
   },
   "chromium:side_panel": {
     "default_path": "sidebar/index.html",
-    "default_title": "Claude Sidebar"
+    "default_title": "Claude AI Sidebar"
   },
   "firefox:sidebar_action": {
     "default_panel": "sidebar/index.html",
-    "default_title": "Claude Sidebar",
+    "default_title": "Claude AI Sidebar",
     "browser_style": false
   },
   "chromium:permissions": ["sidePanel", "storage", "tabs"],

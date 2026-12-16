@@ -3,7 +3,7 @@
 
 ![Powered by Extension.js][powered-image]
 
-# AI Sidebar (Claude / Anthropic) Example
+# Claude AI Sidebar Example
 
 > Adds a sidebar panel where you can chat with Claude about the page you are viewing.
 

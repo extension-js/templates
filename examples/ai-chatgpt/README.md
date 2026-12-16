@@ -3,7 +3,7 @@
 
 ![Powered by Extension.js][powered-image]
 
-# AI Sidebar (ChatGPT / OpenAI) Example
+# ChatGPT AI Sidebar Example
 
 > Adds a sidebar panel where you can chat with ChatGPT about the page you are viewing.
 

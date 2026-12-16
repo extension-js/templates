@@ -560,7 +560,7 @@ const OVERRIDES = {
       'does not fetch code from a CDN. Choose Refresh after the page changes.'
   },
   'ai-claude': {
-    title: 'AI Sidebar (Claude / Anthropic) Example',
+    title: 'Claude AI Sidebar Example',
     extra:
       'Conversational sidebar wired to the [Anthropic SDK](https://docs.anthropic.com/). ' +
       'Paste a key the first time you open the panel (it lives in ' +
@@ -570,7 +570,7 @@ const OVERRIDES = {
       'and `ai-perplexity` siblings; only the SDK and brand accent change. The model is `DEFAULT_MODEL` in `src/lib/client.ts`. Change it there when the provider retires it.'
   },
   'ai-chatgpt': {
-    title: 'AI Sidebar (ChatGPT / OpenAI) Example',
+    title: 'ChatGPT AI Sidebar Example',
     extra:
       'Conversational sidebar wired to the [OpenAI SDK](https://platform.openai.com/docs/api-reference/chat). ' +
       'Paste an `sk-...` key the first time you open the panel (it lives ' +
