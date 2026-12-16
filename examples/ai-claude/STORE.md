@@ -20,7 +20,7 @@ Last updated: 2026-12-06
 section per extra language, headed "## Listing (pt-BR)" with that folder's
 language code and holding the same Name, Summary and Description lines. -->
 
-- Name: Claude (Anthropic) Sidebar
+- Name: Claude AI Sidebar
   <!-- The store title, 100 characters at most on every store. -->
 - Summary: Adds a sidebar panel for chatting with Claude.
   <!-- Chrome's summary, 132 characters at most. It doubles as the Safari

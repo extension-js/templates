@@ -8,7 +8,7 @@
       "id": "ai-chatgpt@extension.js"
     }
   },
-  "name": "ChatGPT (OpenAI) Sidebar",
+  "name": "ChatGPT AI Sidebar",
   "author": "Cezar Augusto",
   "description": "Adds a sidebar panel where you can chat with ChatGPT about the page you are viewing.",
   "icons": {
@@ -26,7 +26,7 @@
       "64": "images/icon-64.png",
       "128": "images/icon-128.png"
     },
-    "default_title": "Open ChatGPT Sidebar"
+    "default_title": "Open ChatGPT AI Sidebar"
   },
   "firefox:browser_action": {
     "default_icon": {
@@ -36,15 +36,15 @@
       "64": "images/icon-64.png",
       "128": "images/icon-128.png"
     },
-    "default_title": "Open ChatGPT Sidebar"
+    "default_title": "Open ChatGPT AI Sidebar"
   },
   "chromium:side_panel": {
     "default_path": "sidebar/index.html",
-    "default_title": "ChatGPT Sidebar"
+    "default_title": "ChatGPT AI Sidebar"
   },
   "firefox:sidebar_action": {
     "default_panel": "sidebar/index.html",
-    "default_title": "ChatGPT Sidebar",
+    "default_title": "ChatGPT AI Sidebar",
     "browser_style": false
   },
   "chromium:permissions": ["sidePanel", "storage", "tabs"],
