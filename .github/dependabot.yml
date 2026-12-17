@@ -17,9 +17,18 @@ updates:
       default-days: 3
       exclude:
         - "extension"
-    # One for the repin, one each for nx and turbo, so neither blocks it.
-    open-pull-requests-limit: 3
+    # The three move together in one pull request, so a night with an
+    # Extension.js release and a turbo or nx release builds the catalog once,
+    # not once per package. A major still arrives on its own.
+    open-pull-requests-limit: 2
     rebase-strategy: "auto"
+    groups:
+      root-toolchain:
+        patterns:
+          - "extension"
+          - "nx"
+          - "turbo"
+        update-types: ["minor", "patch"]
 
   # The examples pin every dependency exactly (test:example-pins), so this is
   # how their versions move. Each folder is a pnpm workspace member and
