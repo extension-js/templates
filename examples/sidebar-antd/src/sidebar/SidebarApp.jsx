@@ -1,7 +1,8 @@
 import React from 'react'
 import {ConfigProvider, theme, Typography, Button, Space} from 'antd'
 import {SmileOutlined} from '@ant-design/icons'
-import {XProvider, ThoughtChain} from '@ant-design/x'
+import XProvider from '@ant-design/x/es/x-provider'
+import ThoughtChain from '@ant-design/x/es/thought-chain'
 import iconUrl from '../images/icon.png'
 
 const {Title, Paragraph} = Typography
