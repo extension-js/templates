@@ -9,7 +9,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: calc(100vh - 4rem);
+  min-height: calc(100vh - 4rem);
   min-width: 300px;
   padding: 2rem;
   font-size: 1.8rem;
@@ -77,7 +77,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: calc(100vh - 4rem);
+  min-height: calc(100vh - 4rem);
 }
 
 header > div {
