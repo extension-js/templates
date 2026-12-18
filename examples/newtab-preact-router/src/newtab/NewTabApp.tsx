@@ -1,4 +1,4 @@
-import {Link, Route, Router, Switch} from 'wouter-preact'
+import {Link, Route, Router, Switch, useLocation} from 'wouter-preact'
 import {useHashLocation} from 'wouter-preact/use-hash-location'
 import './styles.css'
 import preactLogo from '../images/icon.png'
@@ -6,6 +6,8 @@ import preactLogo from '../images/icon.png'
 const activeClass = (isActive: boolean) => (isActive ? 'active' : undefined)
 
 function Page({heading}: {heading: string}) {
+  const [location] = useLocation()
+
   return (
     <main>
       <h1>
@@ -19,7 +21,7 @@ function Page({heading}: {heading: string}) {
         {heading}
       </h1>
       <pre>
-        <code>{window.location.href}</code>
+        <code>{location}</code>
       </pre>
     </main>
   )

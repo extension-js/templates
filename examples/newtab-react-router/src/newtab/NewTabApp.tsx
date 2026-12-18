@@ -1,8 +1,16 @@
-import {HashRouter as Router, Switch, Route, Link} from 'react-router-dom'
+import {
+  HashRouter as Router,
+  Switch,
+  Route,
+  Link,
+  useLocation
+} from 'react-router-dom'
 import './styles.css'
 import reactLogo from '../images/icon.png'
 
 function Page({heading}: {heading: string}) {
+  const {pathname} = useLocation()
+
   return (
     <main>
       <h1>
@@ -16,7 +24,7 @@ function Page({heading}: {heading: string}) {
         {heading}
       </h1>
       <pre>
-        <code>{window.location.href}</code>
+        <code>{pathname}</code>
       </pre>
     </main>
   )

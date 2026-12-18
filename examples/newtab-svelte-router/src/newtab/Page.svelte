@@ -3,8 +3,6 @@ import {router} from 'svelte-spa-router'
 import logo from '../images/icon.png'
 
 let {heading}: {heading: string} = $props()
-
-const url = $derived(new URL(`#${router.location}`, window.location.href).href)
 </script>
 
 <main>
@@ -13,5 +11,5 @@ const url = $derived(new URL(`#${router.location}`, window.location.href).href)
     <br />
     {heading}
   </h1>
-  <pre><code>{url}</code></pre>
+  <pre><code>{router.location}</code></pre>
 </main>

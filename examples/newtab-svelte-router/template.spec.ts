@@ -55,7 +55,7 @@ test('links move between the routes', async ({page, extensionId}) => {
 
     await link.click()
     await test.expect(page.locator('h1')).toHaveText(route.heading)
-    await test.expect(page.locator('pre code')).toHaveText(page.url())
+    await test.expect(page.locator('pre code')).toHaveText(route.hash.slice(1))
     await test.expect(link).toHaveClass(/active/)
     test.expect(new URL(page.url()).hash).toBe(route.hash)
   }
