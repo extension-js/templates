@@ -54,7 +54,7 @@ test('links move between the routes', async ({page, extensionId}) => {
   await test.expect(h1).toContainText(ABOUT)
   await test.expect(page).toHaveURL(/newtab\.html#\/about$/)
   await test.expect(nav.locator('a.active')).toHaveText('About')
-  await test.expect(page.locator('pre code')).toContainText('#/about')
+  await test.expect(page.locator('pre code')).toHaveText('/about')
 
   await nav.getByRole('link', {name: 'Users'}).click()
   await test.expect(h1).toContainText(USERS)
