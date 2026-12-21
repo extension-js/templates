@@ -30,8 +30,8 @@ importers:
         specifier: ^9.16.0
         version: 9.39.1(jiti@2.7.0)
       extension:
-        specifier: 4.5.0
-        version: 4.5.0(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23))
+        specifier: 4.5.1
+        version: 4.5.1(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23))
       globals:
         specifier: ^15.13.0
         version: 15.15.0
@@ -139,7 +139,7 @@ importers:
         version: 0.487.0(react@18.3.1)
       openai:
         specifier: 4.104.0
-        version: 4.104.0(ws@8.23.3)
+        version: 4.104.0(ws@8.23.4)
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -319,7 +319,7 @@ importers:
         version: 0.487.0(react@18.3.1)
       openai:
         specifier: 4.104.0
-        version: 4.104.0(ws@8.23.3)
+        version: 4.104.0(ws@8.23.4)
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -1088,8 +1088,8 @@ packages:
       '@babel/core': ^8.0.0
       eslint: ^9.0.0 || ^10.0.0
 
-  '@babel/generator@7.29.20':
-    resolution: {integrity: sha512-CP+d9PAZ0DAhU0XitSac0Nv8867k1NdTyR1z/YLha+kKLpW+E7NPciCK4nvV7H7rebRxpiWPoawM6FFT/61Buw==}
+  '@babel/generator@7.29.21':
+    resolution: {integrity: sha512-XTvECOgxeSxxAn7QIbxC9yVz/FfQ1V3OTu/KXvPMT3oueG3BOHToGVlvRRt2FYV+dXiecxQ5Cc+MbcbQ8QKaBw==}
     engines: {node: '>=6.9.0'}
 
   '@babel/generator@8.0.5':
@@ -1175,8 +1175,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  '@babel/parser@7.29.20':
-    resolution: {integrity: sha512-hp/uLQa2Si2A8J2gOh0q6rWHuJq3krhqPS9NiTUKj4VNZrnvNd+Dicy+Ot0uJTVKc63XLZnny0Rg9KdUZLvHKQ==}
+  '@babel/parser@7.29.21':
+    resolution: {integrity: sha512-PBD4t1z/yythmTKxpfqMBzoILri96GfWiGk/oB9N6D9dRdX+8MRgv7SWuS2JKGMgqzPv8OmCRjQndxa0y9km7Q==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -3330,8 +3330,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  baseline-browser-mapping@2.11.44:
-    resolution: {integrity: sha512-PLpJYAY52EQ4M5wQLvf3P4xUN5YkMKgvSj4blxNwUphH7AqgHzXSscLg1xGVHJp0Q7bWAONvTQ8NjUo3R5ERIw==}
+  baseline-browser-mapping@2.11.46:
+    resolution: {integrity: sha512-Jk24mGVzPSBapc3c6BQYCfVl0utM/TSF2m45rv7N751py9N6Xyfu+gDyAXEUxxREstjLmpCgHq4ucYuQaP9BQQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -3373,8 +3373,8 @@ packages:
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
-  browserslist@4.29.6:
-    resolution: {integrity: sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w==}
+  browserslist@4.30.0:
+    resolution: {integrity: sha512-t4ozzUM4hG9tl8A7aKwCVFmXBSbKDkYeduivsnuYQ50ZremInN4uYkxAq4AnwqLxOp03cC4cMf3Dl2VkCxOUEQ==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
@@ -3398,8 +3398,8 @@ packages:
   caniuse-lite@1.0.30001787:
     resolution: {integrity: sha512-mNcrMN9KeI68u7muanUpEejSLghOKlVhRqS/Za2IeyGllJ9I9otGpR9g3nsw7n4W378TE/LyIteA0+/FOZm4Kg==}
 
-  caniuse-lite@1.0.30001834:
-    resolution: {integrity: sha512-m7Jffh8Vc/0K0JdR3aX6Z7iwvq1uzJpGUCTdaiQwBCv2XY7RTB1+m4n102UYldosdAgKCDoilszszKnFxIetPA==}
+  caniuse-lite@1.0.30001835:
+    resolution: {integrity: sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==}
 
   case-sensitive-paths-webpack-plugin@2.4.0:
     resolution: {integrity: sha512-roIFONhcxog0JSSWbvVAh3OocukmSgpqOH6YpMkCvav/ySIV3JKg4Dc8vYtQjYi/UxpNE36r/9v+VqTQqgkYmw==}
@@ -3458,8 +3458,8 @@ packages:
     resolution: {integrity: sha512-rNjApaLzuwaOTjCiT8lSDdGN1APCiqkChLMJxJPWLunPAt5fy8xgU9/jNOchV84wfIxrA0lRQB7oCT8jrn/wrQ==}
     engines: {node: '>=6.0'}
 
-  chrome-types@0.1.469:
-    resolution: {integrity: sha512-Xq5kmr23+2eZV+KmWvnYqxhra37S8YE2BPPuumdKRAr+Kwfrz2UWhl0L9MGWCWB6itpDkAG9Qu7uFBr+dlA3nQ==}
+  chrome-types@0.1.470:
+    resolution: {integrity: sha512-zfi3v1t+IYcpmspqnRfT1r34nrZ4ffpmmjq37x5MuT5y+l4ejGH8TmXRkgP6Ch4mIyYG9963cG0kMSdVi8bObA==}
 
   chromium-location@2.1.2:
     resolution: {integrity: sha512-VE+2TFWsP+SikfogHj516ptohdB2+ZDU3eXlmq93PLGpaV4admAwUvN3221Ezxn3Ew2VRmtiLkJT0pxAe476KA==}
@@ -3870,8 +3870,8 @@ packages:
   electron-to-chromium@1.5.334:
     resolution: {integrity: sha512-mgjZAz7Jyx1SRCwEpy9wefDS7GvNPazLthHg8eQMJ76wBdGQQDW33TCrUTvQ4wzpmOrv2zrFoD3oNufMdyMpog==}
 
-  electron-to-chromium@1.5.511:
-    resolution: {integrity: sha512-QNtMvwPwR+V6o22/rK59BeKI7BQSElZysdRb1jZUEYBMZ1B+5dGm2fVU2u0t0tyteFsu9oVTI41/M37GQpAWcA==}
+  electron-to-chromium@1.5.513:
+    resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
 
   emoji-regex@10.4.0:
     resolution: {integrity: sha512-EC+0oUMY1Rqm4O6LLrgjtYDvcVYTy7chDnM4Q7030tP4Kwj3u/pR6gP9ygnp2CJMK5Gq+9Q2oqmrFJAz01DXjw==}
@@ -4050,12 +4050,12 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  extension-create@4.5.0:
-    resolution: {integrity: sha512-+ih3P9VhzXCvjiG9NoZGo+zqcYmYviddjVKBZHEb4xv0+2Qg56XOB14APhgNXoSGlGnpayiIycujC8NnktXYpw==}
+  extension-create@4.5.1:
+    resolution: {integrity: sha512-KeJkMvfKL8pK0YPp6yLqOEwdW0kYsFiv+KWvW1n9HM9T3nW1qIa8m8nBiQ4zdBc1bFOEaq+SBN6E2qHnM1pdVw==}
     engines: {node: '>=22.12'}
 
-  extension-develop@4.5.0:
-    resolution: {integrity: sha512-SQH+y2icG6AJl1LJd+6l5hCbr3mfBaE/lkYbK+5OKuvMXWGsJ8oNZD4LLjQ1LY4XLCDTNuvRcnsJTv+rxDURzA==}
+  extension-develop@4.5.1:
+    resolution: {integrity: sha512-71QgQ2z1A54by83o4albjMctISLZDPEGFuch7KWVReSLWBTF7NM7MflxyZ83qSMynTnYNFu9YYTgpG31iHW02Q==}
     engines: {node: '>=22.12'}
 
   extension-from-store@0.2.5:
@@ -4063,12 +4063,12 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  extension-install@4.5.0:
-    resolution: {integrity: sha512-VyCUMrjadA2gVtpPobqpq3zrGebAkZps7MVbiaybF0CJF8ll0N558Nq4co5tMlLRb9UMCJbwISjjN4gPFAz77A==}
+  extension-install@4.5.1:
+    resolution: {integrity: sha512-Tm7gtmj9XWlprYJf9abd9loKwnj6CWMg/+aigmsZcE3eI+skWGHd4BLG1jgISzPYKQDSXkzTb7qYy/ASRiEpEg==}
     engines: {node: '>=22.12'}
 
-  extension@4.5.0:
-    resolution: {integrity: sha512-v4s9yx4ssWAeKYtRDLxgPMEhDTyGjqJbA7EFZ2BAu77PMY/s4WSZBMBRSg9niYivBNIY4o9xX7TkilUvpc3pvQ==}
+  extension@4.5.1:
+    resolution: {integrity: sha512-tiYsB25GuG5ptNy375B6O1nN68/e2N2g+PjpKg83mqH/9mgDdCdMlj7tUPg1aPi3BnEtqAMfBBEUQv32BzCTJA==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -5022,8 +5022,8 @@ packages:
   node-releases@2.0.37:
     resolution: {integrity: sha512-1h5gKZCF+pO/o3Iqt5Jp7wc9rH3eJJ0+nh/CIoiRwjRxde/hAHyLPXYN4V3CqKAbiZPSeJFSWHmJsbkicta0Eg==}
 
-  node-releases@2.0.69:
-    resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
+  node-releases@2.0.70:
+    resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
   normalize-path@3.0.0:
@@ -5909,6 +5909,7 @@ packages:
 
   tw-animate-css@1.2.5:
     resolution: {integrity: sha512-ABzjfgVo+fDbhRREGL4KQZUqqdPgvc5zVrLyeW9/6mVqvaDepXc7EvedA+pYmMnIOsUAQMwcWzNvom26J2qYvQ==}
+    deprecated: Versions prior to 1.5.0 are no longer maintained. Please update to version 1.5.0+
 
   type-check@0.4.0:
     resolution: {integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew==}
@@ -6107,8 +6108,8 @@ packages:
   wasm-feature-detect@1.9.0:
     resolution: {integrity: sha512-zonE+xlIIYtxPy++L24ow0hAD8CICb4+FgPyROd3buyXIqsJvUEDkBgfCCoXOd1Hu3DUr0GOfnPIdcGV+YpNaA==}
 
-  watchpack@2.8.0:
-    resolution: {integrity: sha512-4FxpPce9Z1mlqDKSKJDmsFrnlkQnWW41Ne3AnLGV1jQFNgzp4YJOw78Em68PiuWVPIzyc/4NwjU556BImZCT3w==}
+  watchpack@2.8.1:
+    resolution: {integrity: sha512-mZ6sbis7A4vftGDR/uoFvAveEMnang//rKk2WB0B34GtXt+p6yMS7lx23s7BozLpFRPlvHoLhjgI6CXns7w5Pg==}
     engines: {node: '>=10.13.0'}
 
   waterfox-location@2.1.1:
@@ -6133,8 +6134,8 @@ packages:
     resolution: {integrity: sha512-hXXvrjtx2PLYx4qruKl+kyRSLc52V+cCvMxRjmKwoA+CBbbF5GfIBtR6kCvl0fYGqTUPKB+1ktVmTHqMOzgCBg==}
     engines: {node: '>=18.0.0'}
 
-  webpack-sources@3.8.0:
-    resolution: {integrity: sha512-b4GEBcvmxmkU8v5be9hcdtEKgV7TvtToOhCR/RZN2yqA5M02lAH00v1f7JzUhhmgcsrXFQXOYIeyHzdhHzItvQ==}
+  webpack-sources@3.8.1:
+    resolution: {integrity: sha512-OjcooOB+EABwfODAWGMN+SU8RLET9q1maeasrRq1gHprkMwRV0N6xwEOrZsHyZPuNFBaY6StBn9TZUIOgXPHig==}
     engines: {node: '>=10.13.0'}
 
   webpack-virtual-modules@0.6.2:
@@ -6199,8 +6200,8 @@ packages:
     resolution: {integrity: sha512-+QU2zd6OTD8XWIJCbffaiQeH9U73qIqafo1x6V1snCWYGJf6cVE0cDR4D8xRzcEnfI21IFrUPzPGtcPf8AC+Rw==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  ws@8.23.3:
-    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6370,11 +6371,11 @@ snapshots:
   '@babel/core@7.29.7':
     dependencies:
       '@babel/code-frame': 7.29.20
-      '@babel/generator': 7.29.20
+      '@babel/generator': 7.29.21
       '@babel/helper-compilation-targets': 7.29.17
       '@babel/helper-module-transforms': 7.29.20(@babel/core@7.29.7)
       '@babel/helpers': 7.29.20
-      '@babel/parser': 7.29.20
+      '@babel/parser': 7.29.21
       '@babel/template': 7.29.17
       '@babel/traverse': 7.29.20
       '@babel/types': 7.29.20
@@ -6414,9 +6415,9 @@ snapshots:
       eslint-visitor-keys: 5.0.1
       verkit: 0.3.2
 
-  '@babel/generator@7.29.20':
+  '@babel/generator@7.29.21':
     dependencies:
-      '@babel/parser': 7.29.20
+      '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
@@ -6435,7 +6436,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.29.17
       '@babel/helper-validator-option': 7.29.17
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       lru-cache: 5.1.1
       semver: 6.3.2
 
@@ -6501,7 +6502,7 @@ snapshots:
     dependencies:
       '@babel/types': 7.29.14
 
-  '@babel/parser@7.29.20':
+  '@babel/parser@7.29.21':
     dependencies:
       '@babel/types': 7.29.20
 
@@ -6518,7 +6519,7 @@ snapshots:
   '@babel/template@7.29.17':
     dependencies:
       '@babel/code-frame': 7.29.20
-      '@babel/parser': 7.29.20
+      '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
 
   '@babel/template@8.0.0':
@@ -6530,9 +6531,9 @@ snapshots:
   '@babel/traverse@7.29.20':
     dependencies:
       '@babel/code-frame': 7.29.20
-      '@babel/generator': 7.29.20
+      '@babel/generator': 7.29.21
       '@babel/helper-globals': 7.29.17
-      '@babel/parser': 7.29.20
+      '@babel/parser': 7.29.21
       '@babel/template': 7.29.17
       '@babel/types': 7.29.20
       debug: 4.4.3
@@ -8631,7 +8632,7 @@ snapshots:
 
   baseline-browser-mapping@2.10.16: {}
 
-  baseline-browser-mapping@2.11.44: {}
+  baseline-browser-mapping@2.11.46: {}
 
   birpc@2.9.0: {}
 
@@ -8674,13 +8675,13 @@ snapshots:
       node-releases: 2.0.37
       update-browserslist-db: 1.2.3(browserslist@4.28.2)
 
-  browserslist@4.29.6:
+  browserslist@4.30.0:
     dependencies:
-      baseline-browser-mapping: 2.11.44
-      caniuse-lite: 1.0.30001834
-      electron-to-chromium: 1.5.511
-      node-releases: 2.0.69
-      update-browserslist-db: 1.4.0(browserslist@4.29.6)
+      baseline-browser-mapping: 2.11.46
+      caniuse-lite: 1.0.30001835
+      electron-to-chromium: 1.5.513
+      node-releases: 2.0.70
+      update-browserslist-db: 1.4.0(browserslist@4.30.0)
 
   buffer-from@1.1.2:
     optional: true
@@ -8707,7 +8708,7 @@ snapshots:
 
   caniuse-lite@1.0.30001787: {}
 
-  caniuse-lite@1.0.30001834: {}
+  caniuse-lite@1.0.30001835: {}
 
   case-sensitive-paths-webpack-plugin@2.4.0: {}
 
@@ -8760,7 +8761,7 @@ snapshots:
   chrome-trace-event@1.0.4:
     optional: true
 
-  chrome-types@0.1.469: {}
+  chrome-types@0.1.470: {}
 
   chromium-location@2.1.2:
     dependencies:
@@ -9163,7 +9164,7 @@ snapshots:
 
   electron-to-chromium@1.5.334: {}
 
-  electron-to-chromium@1.5.511: {}
+  electron-to-chromium@1.5.513: {}
 
   emoji-regex@10.4.0: {}
 
@@ -9344,7 +9345,7 @@ snapshots:
 
   extend@3.0.2: {}
 
-  extension-create@4.5.0:
+  extension-create@4.5.1:
     dependencies:
       cross-spawn: 7.1.2
       fflate: 0.8.4
@@ -9352,7 +9353,7 @@ snapshots:
       pintor: 0.3.0
       prefers-yarn: 2.0.1
 
-  extension-develop@4.5.0(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23)):
+  extension-develop@4.5.1(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23)):
     dependencies:
       '@babel/core': 7.29.7
       '@rspack/core': 2.3.3
@@ -9382,7 +9383,7 @@ snapshots:
       tiny-glob: 0.2.9
       webextension-polyfill: 0.12.0
       webpack-merge: 6.0.1
-      ws: 8.23.3
+      ws: 8.23.4
     transitivePeerDependencies:
       - '@module-federation/runtime-tools'
       - '@swc/helpers'
@@ -9401,23 +9402,23 @@ snapshots:
     dependencies:
       fflate: 0.8.4
 
-  extension-install@4.5.0:
+  extension-install@4.5.1:
     dependencies:
       cross-spawn: 7.1.2
       pintor: 0.3.0
 
-  extension@4.5.0(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23)):
+  extension@4.5.1(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23)):
     dependencies:
       '@types/node': 22.19.1
       '@types/webextension-polyfill': 0.12.6
       brave-location: 3.1.1
       chrome-location2: 4.1.1
-      chrome-types: 0.1.469
+      chrome-types: 0.1.470
       chromium-location: 2.1.2
       edge-location: 2.3.1
-      extension-create: 4.5.0
-      extension-develop: 4.5.0(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23))
-      extension-install: 4.5.0
+      extension-create: 4.5.1
+      extension-develop: 4.5.1(sass@1.94.1)(typescript@7.0.2)(webpack@5.103.0(postcss@8.5.23))
+      extension-install: 4.5.1
       firefox-location2: 3.2.0
       floorp-location: 1.0.0
       librewolf-location: 1.2.1
@@ -9426,7 +9427,7 @@ snapshots:
       semver: 7.8.6
       vivaldi-location2: 2.1.1
       waterfox-location: 2.1.1
-      ws: 8.23.3
+      ws: 8.23.4
       wsl-support: 0.1.0
       yandex-location: 2.1.1
       zen-location: 1.0.0
@@ -10492,7 +10493,7 @@ snapshots:
 
   node-releases@2.0.37: {}
 
-  node-releases@2.0.69: {}
+  node-releases@2.0.70: {}
 
   normalize-path@3.0.0: {}
 
@@ -10643,7 +10644,7 @@ snapshots:
       platform: 1.3.6
       protobufjs: 7.5.4
 
-  openai@4.104.0(ws@8.23.3):
+  openai@4.104.0(ws@8.23.4):
     dependencies:
       '@types/node': 18.19.130
       '@types/node-fetch': 2.6.12
@@ -10653,7 +10654,7 @@ snapshots:
       formdata-node: 4.4.1
       node-fetch: 2.7.0
     optionalDependencies:
-      ws: 8.23.3
+      ws: 8.23.4
     transitivePeerDependencies:
       - encoding
 
@@ -11634,9 +11635,9 @@ snapshots:
       escalade: 3.2.0
       picocolors: 1.1.1
 
-  update-browserslist-db@1.4.0(browserslist@4.29.6):
+  update-browserslist-db@1.4.0(browserslist@4.30.0):
     dependencies:
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       escalade: 3.2.0
       picocolors: 1.1.1
 
@@ -11731,7 +11732,7 @@ snapshots:
 
   wasm-feature-detect@1.9.0: {}
 
-  watchpack@2.8.0:
+  watchpack@2.8.1:
     dependencies:
       graceful-fs: 4.2.12
     optional: true
@@ -11756,7 +11757,7 @@ snapshots:
       flat: 5.0.2
       wildcard: 2.0.1
 
-  webpack-sources@3.8.0:
+  webpack-sources@3.8.1:
     optional: true
 
   webpack-virtual-modules@0.6.2: {}
@@ -11771,7 +11772,7 @@ snapshots:
       '@webassemblyjs/wasm-parser': 1.14.1
       acorn: 8.19.2
       acorn-import-phases: 1.0.4(acorn@8.19.2)
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       chrome-trace-event: 1.0.4
       enhanced-resolve: 5.27.3
       es-module-lexer: 1.7.0
@@ -11786,8 +11787,8 @@ snapshots:
       schema-utils: 4.8.7(webpack@5.103.0(postcss@8.5.23))
       tapable: 2.3.6
       terser-webpack-plugin: 5.6.1(postcss@8.5.23)(webpack@5.103.0(postcss@8.5.23))
-      watchpack: 2.8.0
-      webpack-sources: 3.8.0
+      watchpack: 2.8.1
+      webpack-sources: 3.8.1
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@swc/core'
@@ -11852,7 +11853,7 @@ snapshots:
       imurmurhash: 0.1.4
       signal-exit: 4.1.0
 
-  ws@8.23.3: {}
+  ws@8.23.4: {}
 
   wsl-support@0.1.0: {}
 
