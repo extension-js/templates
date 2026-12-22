@@ -36,7 +36,7 @@ function OpenHint({
 }) {
   return (
     <div className="mx-auto max-w-7xl md:px-0 lg:p-6">
-      <div className="relative isolate overflow-hidden bg-gray-900 px-6 pt-16 shadow-2xl lg:rounded-3xl md:pt-24 md:h-full sm:h-[100vh] lg:flex lg:flex-wrap lg:gap-x-20 lg:px-24 lg:pt-0">
+      <div className="relative isolate overflow-hidden bg-gray-900 px-6 pt-16 shadow-2xl lg:rounded-3xl md:pt-24 max-h-screen lg:flex lg:flex-wrap lg:gap-x-20 lg:px-24 lg:pt-0">
         <div className="absolute z-20 top-0 inset-x-0 flex justify-center overflow-hidden pointer-events-none">
           <div className="w-[108rem] flex-none flex justify-end">
             <picture>
@@ -83,7 +83,7 @@ function OpenHint({
           </p>
         </div>
 
-        <div className="relative mt-16 h-80 lg:mt-8">
+        <div className="relative mt-16 hidden h-80 lg:mt-8 lg:block">
           <img
             className="absolute left-0 top-0 w-[57rem] max-w-none rounded-md bg-white/5 ring-1 ring-white/10"
             src={chromeWindowBg}
