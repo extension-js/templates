@@ -19,7 +19,7 @@
     "build:firefox": "extension build packages/extension --browser=firefox"
   },
   "devDependencies": {
-    "turbo": "2.11.14"
+    "turbo": "2.11.17"
   },
   "packageManager": "pnpm@8.15.0"
 }
