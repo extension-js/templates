@@ -99,17 +99,33 @@ function configKey(cfg) {
   return JSON.stringify(safe)
 }
 
+// In a browser Transformers.js runs on webgpu or on wasm, and a machine with
+// no GPU adapter (some Linux setups, a VM, Firefox today) has only wasm.
+async function usableDevice(asked) {
+  if (asked !== 'webgpu') return 'wasm'
+
+  try {
+    const adapter = await navigator.gpu?.requestAdapter()
+
+    return adapter ? 'webgpu' : 'wasm'
+  } catch {
+    return 'wasm'
+  }
+}
+
 // Build a cache entry whose `fn` lazily instantiates the pipeline on first use
 // and serializes calls through a single promise chain.
 function createCachedRunner(cfg, progress_callback) {
   const entry = {}
 
   entry.fn = async (...args) => {
-    entry.instance ||= pipeline(cfg.task, cfg.model, {
-      progress_callback,
-      device: cfg.device,
-      dtype: cfg.dtype
-    })
+    entry.instance ||= usableDevice(cfg.device).then((device) =>
+      pipeline(cfg.task, cfg.model, {
+        progress_callback,
+        device,
+        dtype: cfg.dtype
+      })
+    )
 
     entry.promise_chain = (entry.promise_chain || Promise.resolve()).then(
       async () => {
@@ -292,6 +308,20 @@ ext.runtime.onMessage.addListener((message, sender, sendResponse) => {
     })()
 
     // return true to indicate we will send a response asynchronously
+    return true
+  }
+
+  // The side panel asks which device the next run uses, so it can say when
+  // the machine has no WebGPU adapter and the model runs on wasm.
+  if (message.action === 'getDevice') {
+    ;(async () => {
+      await models.ready
+      // A setting just saved may not have reached this worker's copy yet.
+      const asked = message.device ?? models.currentConfig.device
+
+      sendResponse({asked, used: await usableDevice(asked)})
+    })()
+
     return true
   }
 
