@@ -34,6 +34,15 @@ test('sidebar page has the text input and output block', async ({
   await test.expect(page.locator('#use-selection')).toBeVisible()
 })
 
+// A browser runs Transformers.js on webgpu or wasm only, so the setting
+// offers those two and nothing the library would refuse.
+test('device setting offers webgpu and wasm', async ({page, extensionId}) => {
+  await page.goto(getSidebarPath(extensionId))
+  await test
+    .expect(page.locator('#device option'))
+    .toHaveText(['webgpu', 'wasm'])
+})
+
 // A word fragment must not be classified: the model would answer with a
 // confident label for "Debu", so the panel waits for a pause and a sentence.
 test('typing a fragment shows a pending mark, not a label', async ({

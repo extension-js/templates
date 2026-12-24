@@ -141,6 +141,7 @@ const modelEl = document.getElementById('model')
 const customEl = document.getElementById('customModel')
 const deviceEl = document.getElementById('device')
 const dtypeEl = document.getElementById('dtype')
+const deviceNoteEl = document.getElementById('device-note')
 
 function populateModels(taskValue, selected) {
   modelEl.replaceChildren(...MODELS[taskValue].map((m) => new Option(m, m)))
@@ -159,8 +160,26 @@ async function loadConfig() {
   taskEl.value = cfg.task
   populateModels(cfg.task, cfg.model)
   customEl.value = cfg.customModel || ''
-  deviceEl.value = cfg.device
+  // A device saved by an older panel that a browser cannot run reads as wasm.
+  deviceEl.value = cfg.device === 'webgpu' ? 'webgpu' : 'wasm'
   dtypeEl.value = cfg.dtype
+
+  await showDeviceNote()
+}
+
+// The service worker falls back to wasm on a machine with no WebGPU adapter.
+// Say so here, or the setting above would claim a device that is not in use.
+async function showDeviceNote() {
+  const device = await ext.runtime.sendMessage({
+    action: 'getDevice',
+    device: deviceEl.value
+  })
+  const fellBack = device?.asked === 'webgpu' && device?.used === 'wasm'
+
+  deviceNoteEl.hidden = !fellBack
+  deviceNoteEl.textContent = fellBack
+    ? 'No WebGPU adapter on this machine, so the model runs on wasm.'
+    : ''
 }
 
 async function saveConfig() {
@@ -175,6 +194,8 @@ async function saveConfig() {
       dtype: dtypeEl.value
     }
   })
+
+  await showDeviceNote()
 }
 
 // Changing the task re-populates the model list. Every change persists.
