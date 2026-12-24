@@ -651,7 +651,10 @@ export function renderStoreMd({manifest, packageJson, seed, slug, facts}) {
     '',
     ...bullet('Bundle identifier', 'TODO com.example.my-extension'),
     ...note(
-      'Reverse DNS, permanent once the first build reaches App Store Connect.'
+      'A record for the owner, which no tool reads. The build takes the id ' +
+        'from `browser.safari.bundleId` in `extension.config.js`, so set it ' +
+        'there too. Reverse DNS, permanent once the first build reaches App ' +
+        'Store Connect.'
     ),
     ...bullet('Review contact name', 'TODO'),
     ...bullet('Review contact email', 'TODO'),
